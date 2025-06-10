@@ -19,7 +19,7 @@ gem "jbuilder"
 gem 'wicked_pdf'
 gem 'wkhtmltopdf-binary'
 
-
+gem 'flatpickr_rails', '~> 1.1'
 
 
 # Opcional: Ícones (como Font Awesome)
