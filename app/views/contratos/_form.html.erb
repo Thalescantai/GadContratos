@@ -1,0 +1,133 @@
+<%= form_with(model: contrato, html: { class: 'needs-validation', novalidate: true }, data: { turbo: false }) do |form| %>
+  <% if contrato.errors.any? %>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <h4 class="alert-heading"><%= pluralize(contrato.errors.count, "erro") %> impedem este contrato de ser salvo:</h4>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      <ul class="mb-0">
+        <% contrato.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <!-- Primeira Coluna -->
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :numero_identificacao, class: "form-label fw-bold" %>
+        <%= form.text_field :numero_identificacao, class: "form-control", required: true %>
+        <div class="invalid-feedback">Por favor, informe o número de identificação.</div>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :objeto, class: "form-label fw-bold" %>
+        <%= form.text_area :objeto, class: "form-control", rows: 3, required: true %>
+        <div class="invalid-feedback">Por favor, descreva o objeto do contrato.</div>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :tipo_contrato, class: "form-label fw-bold" %>
+        <%= form.select :tipo_contrato, 
+                       Contrato.tipo_contratos.keys.map { |t| [t.humanize, t] },
+                       { include_blank: "Selecione..." },
+                       { class: "form-select", required: true } %>
+        <div class="invalid-feedback">Por favor, selecione o tipo de contrato.</div>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :numero_sei, class: "form-label fw-bold" %>
+        <%= form.text_field :numero_sei, class: "form-control", required: true %>
+        <div class="invalid-feedback">Por favor, informe o número SEI.</div>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :unidade_gestora, class: "form-label fw-bold" %>
+        <%= form.text_field :unidade_gestora, class: "form-control", required: true %>
+        <div class="invalid-feedback">Por favor, informe a unidade gestora.</div>
+      </div>
+    </div>
+
+    <!-- Segunda Coluna -->
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :modalidade_licitacao, class: "form-label fw-bold" %>
+        <%= form.text_field :modalidade_licitacao, class: "form-control", required: true %>
+        <div class="invalid-feedback">Por favor, informe a modalidade de licitação.</div>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :interesse_renovar, class: "form-label fw-bold" %>
+        <%= form.select :interesse_renovar, 
+                       options_for_select(["Sim", "Não", "A definir"], contrato.interesse_renovar),
+                       { include_blank: "Selecione..." },
+                       { class: "form-select" } %>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :categoria, class: "form-label fw-bold" %>
+        <%= form.text_field :categoria, class: "form-control" %>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <%= form.label :assinatura_contrato, class: "form-label fw-bold" %>
+          <%= form.date_field :assinatura_contrato, class: "form-control" %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <%= form.label :duracao_meses, class: "form-label fw-bold" %>
+          <%= form.number_field :duracao_meses, class: "form-control" %>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <%= form.label :status, class: "form-label fw-bold" %>
+        <%= form.select :status, 
+                       Contrato.statuses.keys.map { |s| [s.humanize, s] },
+                       { include_blank: "Selecione..." },
+                       { class: "form-select" } %>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <%= form.label :data_inicio, class: "form-label fw-bold" %>
+          <%= form.date_field :data_inicio, class: "form-control", required: true %>
+          <div class="invalid-feedback">Por favor, informe a data de início.</div>
+        </div>
+        <div class="col-md-6 mb-3">
+          <%= form.label :data_vencimento, class: "form-label fw-bold" %>
+          <%= form.date_field :data_vencimento, class: "form-control", required: true %>
+          <div class="invalid-feedback">Por favor, informe a data de vencimento.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between mt-4">
+    <%= link_to "Cancelar", contratos_path, class: "btn btn-outline-secondary" %>
+    <%= form.submit class: "btn btn-primary px-4", data: { disable_with: "Salvando..." } %>
+  </div>
+<% end %>
+
+<!-- Adicione este script para validação do Bootstrap -->
+<script>
+// Exemplo de validação do Bootstrap
+(() => {
+  'use strict'
+
+  // Fetch all the forms we want to apply custom Bootstrap validation styles to
+  const forms = document.querySelectorAll('.needs-validation')
+
+  // Loop over them and prevent submission
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+
+      form.classList.add('was-validated')
+    }, false)
+  })
+})()
+</script>

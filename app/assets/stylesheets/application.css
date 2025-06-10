@@ -13,3 +13,11 @@
  *= require_tree .
  *= require_self
  */
+.logo {
+  height: 40px;
+  margin-right: 10px;
+}
+
+main {
+  padding: 20px 0;
+}

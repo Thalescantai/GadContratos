@@ -1,0 +1,123 @@
+class ContratosController < ApplicationController
+  before_action :set_contrato, only: %i[show edit update destroy duplicar alterar_status]
+
+  # GET /contratos or /contratos.json
+  def index
+    @contratos = Contrato.all.order(data_vencimento: :asc)
+  end
+
+  # GET /contratos/1 or /contratos/1.json
+  def show
+  end
+
+  # GET /contratos/new
+  def new
+    @contrato = Contrato.new
+  end
+
+  # GET /contratos/1/edit
+  def edit
+  end
+
+  # POST /contratos or /contratos.json
+  def create
+    @contrato = Contrato.new(contrato_params)
+
+    respond_to do |format|
+      if @contrato.save
+        format.html { redirect_to @contrato, notice: "Contrato criado com sucesso." }
+        format.json { render :show, status: :created, location: @contrato }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+        format.json { render json: @contrato.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # PATCH/PUT /contratos/1 or /contratos/1.json
+  def update
+    respond_to do |format|
+      if @contrato.update(contrato_params)
+        format.html { redirect_to @contrato, notice: "Contrato atualizado com sucesso." }
+        format.json { render :show, status: :ok, location: @contrato }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @contrato.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  # DELETE /contratos/1 or /contratos/1.json
+  def destroy
+    @contrato.destroy!
+
+    respond_to do |format|
+      format.html { redirect_to contratos_url, notice: "Contrato removido com sucesso.", status: :see_other }
+      format.json { head :no_content }
+    end
+  end
+
+  # GET /contratos/relatorio
+  def relatorio
+    @contratos = Contrato.all
+    respond_to do |format|
+      format.html
+      format.pdf do
+        render pdf: "relatorio_contratos",
+               template: "contratos/relatorio",
+               formats: [:html],
+               layout: 'pdf'
+      end
+    end
+  end
+
+  # GET /contratos/vencendo
+  def vencendo
+    @contratos = Contrato.where("data_vencimento BETWEEN ? AND ?", 
+                               Date.today, 
+                               30.days.from_now)
+                         .order(data_vencimento: :asc)
+  end
+
+  # GET /contratos/1/duplicar
+  def duplicar
+    @contrato = @contrato.dup
+    @contrato.numero_identificacao = "CÓPIA - #{@contrato.numero_identificacao}"
+    render :new
+  end
+
+  # PATCH /contratos/1/alterar_status
+  def alterar_status
+    if @contrato.update(status: params[:novo_status])
+      redirect_to @contrato, notice: "Status atualizado com sucesso."
+    else
+      redirect_to @contrato, alert: "Não foi possível atualizar o status."
+    end
+  end
+
+  private
+
+  def set_contrato
+    @contrato = Contrato.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to contratos_path, alert: "Contrato não encontrado."
+  end
+
+  def contrato_params
+    params.require(:contrato).permit(
+      :numero_identificacao, 
+      :objeto, 
+      :tipo_contrato, 
+      :numero_sei, 
+      :unidade_gestora, 
+      :modalidade_licitacao, 
+      :interesse_renovar, 
+      :categoria, 
+      :assinatura_contrato, 
+      :duracao_meses, 
+      :status, 
+      :data_inicio, 
+      :data_vencimento
+    )
+  end
+end
