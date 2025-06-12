@@ -1,4 +1,4 @@
-<%= form_with(model: contrato, html: { class: 'needs-validation', novalidate: true }, data: { turbo: false }) do |form| %>
+<%= form_with(model: contrato, html: { class: 'needs-validation', novalidate: true }, data: { controller: 'empenhos', turbo: false }) do |form| %>
   <% if contrato.errors.any? %>
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
       <h4 class="alert-heading"><%= pluralize(contrato.errors.count, "erro") %> impedem este contrato de ser salvo:</h4>
@@ -109,29 +109,144 @@
     </div>
   </div>
 
+  <hr>
+  <h5 class="mt-4">Empenhos</h5>
+
+  <div data-empenhos-target="container" id="empenhos-container">
+    <%= form.fields_for :empenhos do |empenho_form| %>
+      <div class="border rounded p-3 mb-3 bg-light" data-empenhos-target="item">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= empenho_form.label :identificacao_empenho, class: "form-label fw-bold" %>
+            <%= empenho_form.text_field :identificacao_empenho, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_form.label :elemento_despesa, class: "form-label fw-bold" %>
+            <%= empenho_form.text_field :elemento_despesa, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_form.label :fonte_pagadora, class: "form-label fw-bold" %>
+            <%= empenho_form.text_field :fonte_pagadora, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_form.label :data_emissao, class: "form-label fw-bold" %>
+            <%= empenho_form.date_field :data_emissao, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_form.label :data_ciencia_fornecedor, class: "form-label fw-bold" %>
+            <%= empenho_form.date_field :data_ciencia_fornecedor, class: "form-control" %>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <%= empenho_form.label :ano_exercicio, class: "form-label fw-bold" %>
+            <%= empenho_form.number_field :ano_exercicio, class: "form-control" %>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <%= empenho_form.label :categoria, class: "form-label fw-bold" %>
+            <%= empenho_form.number_field :categoria, class: "form-control" %>
+          </div>
+
+          <div class="col-12 mb-3">
+            <%= empenho_form.label :descricao_elemento_despesa, class: "form-label fw-bold" %>
+            <%= empenho_form.text_area :descricao_elemento_despesa, class: "form-control", rows: 2 %>
+          </div>
+
+          <%= empenho_form.hidden_field :_destroy, data: { empenhos_target: "destroyField" } %>
+          
+          <div class="col-12">
+            <%= link_to 'Remover empenho', '#', 
+                       class: "btn btn-sm btn-outline-danger",
+                       data: { action: "click->empenhos#remove" } %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Template para novos empenhos (hidden) -->
+  <template data-empenhos-target="template">
+    <%= form.fields_for :empenhos, Empenho.new, child_index: 'NEW_RECORD' do |empenho_template| %>
+      <div class="border rounded p-3 mb-3 bg-light" data-empenhos-target="item">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <%= empenho_template.label :identificacao_empenho, class: "form-label fw-bold" %>
+            <%= empenho_template.text_field :identificacao_empenho, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_template.label :elemento_despesa, class: "form-label fw-bold" %>
+            <%= empenho_template.text_field :elemento_despesa, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_template.label :fonte_pagadora, class: "form-label fw-bold" %>
+            <%= empenho_template.text_field :fonte_pagadora, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_template.label :data_emissao, class: "form-label fw-bold" %>
+            <%= empenho_template.date_field :data_emissao, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <%= empenho_template.label :data_ciencia_fornecedor, class: "form-label fw-bold" %>
+            <%= empenho_template.date_field :data_ciencia_fornecedor, class: "form-control" %>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <%= empenho_template.label :ano_exercicio, class: "form-label fw-bold" %>
+            <%= empenho_template.number_field :ano_exercicio, class: "form-control" %>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <%= empenho_template.label :categoria, class: "form-label fw-bold" %>
+            <%= empenho_template.number_field :categoria, class: "form-control" %>
+          </div>
+
+          <div class="col-12 mb-3">
+            <%= empenho_template.label :descricao_elemento_despesa, class: "form-label fw-bold" %>
+            <%= empenho_template.text_area :descricao_elemento_despesa, class: "form-control", rows: 2 %>
+          </div>
+
+          <%= empenho_template.hidden_field :_destroy, data: { empenhos_target: "destroyField" }, value: "0" %>
+          
+          <div class="col-12">
+            <%= link_to 'Remover empenho', '#', 
+                       class: "btn btn-sm btn-outline-danger",
+                       data: { action: "click->empenhos#remove" } %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </template>
+
   <div class="d-flex justify-content-between mt-4">
     <%= link_to "Cancelar", contratos_path, class: "btn btn-outline-secondary" %>
-    <%= form.submit class: "btn btn-primary px-4", data: { disable_with: "Salvando..." } %>
+    <div>
+      <%= link_to 'Adicionar empenho', '#', 
+                  class: "btn btn-outline-primary me-2",
+                  data: { action: "click->empenhos#add" } %>
+      <%= form.submit "Salvar contrato", class: "btn btn-primary px-4", data: { disable_with: "Salvando..." } %>
+    </div>
   </div>
 <% end %>
 
-<!-- Adicione este script para validação do Bootstrap -->
 <script>
-// Exemplo de validação do Bootstrap
+// Validação do Bootstrap
 (() => {
   'use strict'
-
-  // Fetch all the forms we want to apply custom Bootstrap validation styles to
   const forms = document.querySelectorAll('.needs-validation')
-
-  // Loop over them and prevent submission
   Array.from(forms).forEach(form => {
     form.addEventListener('submit', event => {
       if (!form.checkValidity()) {
         event.preventDefault()
         event.stopPropagation()
       }
-
       form.classList.add('was-validated')
     }, false)
   })

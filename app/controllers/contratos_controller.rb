@@ -105,20 +105,14 @@ class ContratosController < ApplicationController
 
   def contrato_params
     params.require(:contrato).permit(
-      :numero_identificacao,
-      :nome,
-      :objeto,
-      :tipo_contrato,
-      :numero_sei,
-      :unidade_gestora,
-      :modalidade_licitacao,
-      :interesse_renovar,
-      :categoria,
-      :assinatura_contrato,
-      :duracao_meses,
-      :status,
-      :data_inicio,
-      :data_vencimento
+      :numero_identificacao, :nome, :objeto, :tipo_contrato, :numero_sei, :unidade_gestora,
+      :modalidade_licitacao, :interesse_renovar, :categoria, :assinatura_contrato,
+      :duracao_meses, :status, :data_inicio, :data_vencimento,
+    empenhos_attributes: [
+        :id, :identificacao_empenho, :elemento_despesa, :fonte_pagadora,
+        :data_emissao, :data_ciencia_fornecedor, :ano_exercicio, :categoria,
+        :descricao_elemento_despesa, :_destroy
+      ]
     )
   end
 end

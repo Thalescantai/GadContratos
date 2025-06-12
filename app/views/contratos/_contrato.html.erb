@@ -1,72 +1,121 @@
-<div id="<%= dom_id contrato %>">
-  
-  <p>
-    <strong>Nome do Contrato:</strong>
-    <%= contrato.nome %>
-  </p>
-  <p>
-    <strong>Numero identificacao:</strong>
-    <%= contrato.numero_identificacao %>
-  </p>
+<div id="<%= dom_id contrato %>" class="contrato-details">
+  <div class="row">
+    <!-- Primeira Coluna -->
+    <div class="col-md-6">
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="card-title mb-0">Informações Básicas do Contrato</h5>
+        </div>
+        <div class="card-body">
+          <dl class="row">
+            <dt class="col-sm-4">Número de Identificação:</dt>
+            <dd class="col-sm-8"><%= contrato.numero_identificacao %></dd>
 
-  <p>
-    <strong>Objeto:</strong>
-    <%= contrato.objeto %>
-  </p>
+            <dt class="col-sm-4">Nome do Contrato:</dt>
+            <dd class="col-sm-8"><%= contrato.nome %></dd>
 
-  <p>
-    <strong>Tipo contrato:</strong>
-    <%= contrato.tipo_contrato %>
-  </p>
+            <dt class="col-sm-4">Objeto:</dt>
+            <dd class="col-sm-8"><%= simple_format(contrato.objeto) %></dd>
 
-  <p>
-    <strong>Numero sei:</strong>
-    <%= contrato.numero_sei %>
-  </p>
+            <dt class="col-sm-4">Tipo de Contrato:</dt>
+            <dd class="col-sm-8"><%= contrato.tipo_contrato&.humanize %></dd>
 
-  <p>
-    <strong>Unidade gestora:</strong>
-    <%= contrato.unidade_gestora %>
-  </p>
+            <dt class="col-sm-4">Número SEI:</dt>
+            <dd class="col-sm-8"><%= contrato.numero_sei %></dd>
 
-  <p>
-    <strong>Modalidade licitacao:</strong>
-    <%= contrato.modalidade_licitacao %>
-  </p>
+            <dt class="col-sm-4">Unidade Gestora:</dt>
+            <dd class="col-sm-8"><%= contrato.unidade_gestora %></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
 
-  <p>
-    <strong>Interesse renovar:</strong>
-    <%= contrato.interesse_renovar %>
-  </p>
+    <!-- Segunda Coluna -->
+    <div class="col-md-6">
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="card-title mb-0">Detalhes do Contrato</h5>
+        </div>
+        <div class="card-body">
+          <dl class="row">
+            <dt class="col-sm-4">Modalidade de Licitação:</dt>
+            <dd class="col-sm-8"><%= contrato.modalidade_licitacao %></dd>
 
-  <p>
-    <strong>Categoria:</strong>
-    <%= contrato.categoria %>
-  </p>
+            <dt class="col-sm-4">Interesse em Renovar:</dt>
+            <dd class="col-sm-8"><%= contrato.interesse_renovar %></dd>
 
-  <p>
-    <strong>Assinatura contrato:</strong>
-    <%= contrato.assinatura_contrato %>
-  </p>
+            <dt class="col-sm-4">Categoria:</dt>
+            <dd class="col-sm-8"><%= contrato.categoria %></dd>
 
-  <p>
-    <strong>Duracao meses:</strong>
-    <%= contrato.duracao_meses %>
-  </p>
+            <dt class="col-sm-4">Assinatura do Contrato:</dt>
+            <dd class="col-sm-8"><%= contrato.assinatura_contrato.present? ? l(contrato.assinatura_contrato, format: :long) : 'Não informado' %></dd>
 
-  <p>
-    <strong>Status:</strong>
-    <%= contrato.status %>
-  </p>
+            <dt class="col-sm-4">Duração (meses):</dt>
+            <dd class="col-sm-8"><%= contrato.duracao_meses || 'Não informado' %></dd>
 
-  <p>
-    <strong>Data inicio:</strong>
-    <%= contrato.data_inicio %>
-  </p>
+            <dt class="col-sm-4">Status:</dt>
+            <dd class="col-sm-8">
+              <% if contrato.status.present? %>
+                <span class="badge bg-<%= status_badge_color(contrato.status) %>">
+                  <%= contrato.status.humanize %>
+                </span>
+              <% else %>
+                <span class="badge bg-secondary">Não definido</span>
+              <% end %>
+            </dd>
 
-  <p>
-    <strong>Data vencimento:</strong>
-    <%= contrato.data_vencimento %>
-  </p>
+            <dt class="col-sm-4">Data de Início:</dt>
+            <dd class="col-sm-8"><%= contrato.data_inicio.present? ? l(contrato.data_inicio, format: :long) : 'Não informado' %></dd>
 
+            <dt class="col-sm-4">Data de Vencimento:</dt>
+            <dd class="col-sm-8"><%= contrato.data_vencimento.present? ? l(contrato.data_vencimento, format: :long) : 'Não informado' %></dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção de Empenhos -->
+  <% if contrato.empenhos.any? %>
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0">Empenhos Associados</h5>
+      </div>
+      <div class="card-body">
+        <% contrato.empenhos.each do |empenho| %>
+          <div class="border rounded p-3 mb-3 bg-light">
+            <dl class="row">
+              <dt class="col-sm-3">Identificação do Empenho:</dt>
+              <dd class="col-sm-9"><%= empenho.identificacao_empenho.present? ? empenho.identificacao_empenho : 'Não informado' %></dd>
+
+              <dt class="col-sm-3">Elemento de Despesa:</dt>
+              <dd class="col-sm-9"><%= empenho.elemento_despesa.present? ? empenho.elemento_despesa : 'Não informado' %></dd>
+
+              <dt class="col-sm-3">Fonte Pagadora:</dt>
+              <dd class="col-sm-9"><%= empenho.fonte_pagadora.present? ? empenho.fonte_pagadora : 'Não informado' %></dd>
+
+              <dt class="col-sm-3">Data de Emissão:</dt>
+              <dd class="col-sm-9"><%= empenho.data_emissao.present? ? l(empenho.data_emissao, format: :long) : 'Não informado' %></dd>
+
+              <dt class="col-sm-3">Data de Ciência do Fornecedor:</dt>
+              <dd class="col-sm-9"><%= empenho.data_ciencia_fornecedor.present? ? l(empenho.data_ciencia_fornecedor, format: :long) : 'Não informado' %></dd>
+
+              <dt class="col-sm-3">Ano de Exercício:</dt>
+              <dd class="col-sm-9"><%= empenho.ano_exercicio.present? ? empenho.ano_exercicio : 'Não informado' %></dd>
+
+              <dt class="col-sm-3">Categoria:</dt>
+              <dd class="col-sm-9"><%= empenho.categoria.present? ? empenho.categoria : 'Não informado' %></dd>
+
+              <dt class="col-sm-3">Descrição do Elemento de Despesa:</dt>
+              <dd class="col-sm-9"><%= empenho.descricao_elemento_despesa.present? ? simple_format(empenho.descricao_elemento_despesa) : 'Não informado' %></dd>
+            </dl>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% else %>
+    <div class="alert alert-info mt-3">
+      Nenhum empenho associado a este contrato.
+    </div>
+  <% end %>
 </div>
