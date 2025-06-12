@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_06_10_154811) do
+ActiveRecord::Schema[7.2].define(version: 2025_06_11_203936) do
   create_table "contratos", force: :cascade do |t|
     t.string "numero_identificacao"
     t.string "objeto"
@@ -27,5 +27,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_10_154811) do
     t.date "data_vencimento"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "nome"
   end
 end
