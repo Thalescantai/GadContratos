@@ -16,14 +16,15 @@ gem "turbo-rails"
 gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
-gem 'wicked_pdf'
-gem 'wkhtmltopdf-binary'
+gem "wicked_pdf"
+gem "wkhtmltopdf-binary"
 
-gem 'flatpickr_rails', '~> 1.1'
+gem "flatpickr_rails", "~> 1.1"
+gem "pagy"
 
 
 # Opcional: Ícones (como Font Awesome)
-gem 'font-awesome-sass'
+gem "font-awesome-sass"
 # Use Redis adapter to run Action Cable in production
 # gem "redis", ">= 4.0.1"
 
@@ -57,4 +58,3 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
 end
-

@@ -4,6 +4,7 @@ class ContratosController < ApplicationController
   # GET /contratos or /contratos.json
   def index
     @contratos = Contrato.all.order(data_vencimento: :asc)
+    @pagy, @contratos = pagy(Contrato.all.order(created_at: :desc))
   end
 
   # GET /contratos/1 or /contratos/1.json

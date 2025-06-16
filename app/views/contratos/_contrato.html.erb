@@ -1,72 +1,65 @@
-<div id="<%= dom_id contrato %>">
-  <p>
-    <strong>Numero identificacao:</strong>
-    <%= contrato.numero_identificacao %>
-  </p>
+<div class="col-12 col-sm-12">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Detalhes do Contrato</h5>
+      <%= link_to contratos_path, class: "btn btn-secondary btn-sm" do %>
+        <i class="fa-solid fa-arrow-left me-1"></i> Voltar
+      <% end %>
+    </div>
 
-  <p>
-    <strong>Objeto:</strong>
-    <%= contrato.objeto %>
-  </p>
+    <div class="card-body">
+      <dl class="row">
+        <dt class="col-sm-3">Número de Identificação</dt>
+        <dd class="col-sm-9"><%= @contrato.numero_identificacao %></dd>
 
-  <p>
-    <strong>Tipo contrato:</strong>
-    <%= contrato.tipo_contrato %>
-  </p>
+        <dt class="col-sm-3">Objeto</dt>
+        <dd class="col-sm-9"><%= @contrato.objeto %></dd>
 
-   <p>
-    <strong>Valor Contratação:</strong>
-    <%= contrato.valor_contratacao %>
-  </p>
+        <dt class="col-sm-3">Tipo de Contrato</dt>
+        <dd class="col-sm-9"><%= @contrato.tipo_contrato %></dd>
 
-  <p>
-    <strong>Numero sei:</strong>
-    <%= contrato.numero_sei %>
-  </p>
+        <dt class="col-sm-3">Valor da Contratação</dt>
+        <dd class="col-sm-9"><%= formatar_dinheiro(@contrato.valor_contratacao) %></dd>
 
-  <p>
-    <strong>Unidade gestora:</strong>
-    <%= contrato.unidade_gestora %>
-  </p>
+        <dt class="col-sm-3">Número SEI</dt>
+        <dd class="col-sm-9"><%= @contrato.numero_sei %></dd>
 
-  <p>
-    <strong>Modalidade licitacao:</strong>
-    <%= contrato.modalidade_licitacao %>
-  </p>
+        <dt class="col-sm-3">Unidade Gestora</dt>
+        <dd class="col-sm-9"><%= @contrato.unidade_gestora %></dd>
 
-  <p>
-    <strong>Interesse renovar:</strong>
-    <%= contrato.interesse_renovar %>
-  </p>
+        <dt class="col-sm-3">Modalidade Licitação</dt>
+        <dd class="col-sm-9"><%= @contrato.modalidade_licitacao %></dd>
 
-  <p>
-    <strong>Categoria:</strong>
-    <%= contrato.categoria %>
-  </p>
+        <dt class="col-sm-3">Interesse Renovar</dt>
+        <dd class="col-sm-9"><%= @contrato.interesse_renovar %></dd>
 
-  <p>
-    <strong>Assinatura contrato:</strong>
-    <%= contrato.assinatura_contrato %>
-  </p>
+        <dt class="col-sm-3">Categoria</dt>
+        <dd class="col-sm-9"><%= @contrato.categoria %></dd>
 
-  <p>
-    <strong>Duracao meses:</strong>
-    <%= contrato.duracao_meses %>
-  </p>
+        <dt class="col-sm-3">Assinatura Contrato</dt>
+        <dd class="col-sm-9"><%= format_date(@contrato.assinatura_contrato) %></dd>
 
-  <p>
-    <strong>Status:</strong>
-    <%= contrato.status %>
-  </p>
+        <dt class="col-sm-3">Duração (meses)</dt>
+        <dd class="col-sm-9"><%= @contrato.duracao_meses %></dd>
 
-  <p>
-    <strong>Data inicio:</strong>
-    <%= contrato.data_inicio %>
-  </p>
+        <dt class="col-sm-3">Status</dt>
+        <dd class="col-sm-9"><%= badge_status(@contrato.status) %></dd>
 
-  <p>
-    <strong>Data vencimento:</strong>
-    <%= contrato.data_vencimento %>
-  </p>
+        <dt class="col-sm-3">Data Início</dt>
+        <dd class="col-sm-9"><%= format_date(@contrato.data_inicio) %></dd>
 
+        <dt class="col-sm-3">Data Vencimento</dt>
+        <dd class="col-sm-9"><%= format_date(@contrato.data_vencimento) %></dd>
+      </dl>
+    </div>
+
+    <div class="card-footer d-flex justify-content-end gap-2">
+      <%= link_to edit_contrato_path(@contrato), class: "btn btn-success" do %>
+        <i class="fa-solid fa-edit me-1"></i> Editar
+      <% end %>
+      <%= link_to contratos_path, class: "btn btn-secondary" do %>
+        <i class="fa-solid fa-list me-1"></i> Voltar à lista
+      <% end %>
+    </div>
+  </div>
 </div>

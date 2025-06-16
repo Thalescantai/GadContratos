@@ -1,16 +1,60 @@
-<p style="color: green"><%= notice %></p>
+<div class="col-12 col-sm-12">
+  <div class="card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+      <h5 class="mb-0">
+        <%= t "controller.#{params[:action]}" %> <%= params[:controller].capitalize %>
+      </h5>
 
-<% content_for :title, "Contratos" %>
+      <%= link_to new_contrato_path, class: 'btn btn-primary ms-auto' do %>
+        <i class="fa-solid fa-plus me-1"></i>
+        <span>Cadastrar contrato</span>
+      <% end %>
+    </div>
 
-<h1>Contratos</h1>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Número de Identificação</th>
+            <th>Objeto</th>
+            <th>Data de Assinatura</th>
+            <th>Vencimento</th>
+            <th>Valor</th>
+            <th>Status</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @contratos.each do |contrato| %>
+            <tr>
+              <td><%= contrato.numero_identificacao %></td>
+              <td><%= truncate(contrato.objeto, length: 50) %></td>
+              <td><%= format_date(contrato.assinatura_contrato) %></td>
+              <td><%= periodo_vigencia(contrato) %></td>
+              <td><%= formatar_dinheiro(contrato.valor_contratacao) %></td>
+              <td><%= badge_status(contrato.status) %></td>
+              <td class="text-center" nowrap>
+                <%= link_to contrato, class: 'btn btn-sm btn-primary me-1' do %>
+                  <i class="fa-solid fa-eye"></i>
+                <% end %>
+                <%= link_to edit_contrato_path(contrato), class: 'btn btn-sm btn-success me-1' do %>
+                  <i class="fa-solid fa-edit"></i>
+                <% end %>
+                <%= link_to contrato, method: :delete, data: { confirm: 'Tem certeza?' }, class: 'btn btn-sm btn-danger' do %>
+                  <i class="fa-solid fa-trash"></i>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
 
-<div id="contratos">
-  <% @contratos.each do |contrato| %>
-    <%= render contrato %>
-    <p>
-      <%= link_to "Show this contrato", contrato %>
-    </p>
-  <% end %>
+    <div class="card-footer d-sm-flex justify-content-between align-items-center">
+      <div class="mb-2 mb-sm-0">
+        <%== pagy_info(@pagy) %>
+      </div>
+      <%== pagy_bootstrap_nav(@pagy) %>
+    </div>
+  </div>
 </div>
-
-<%= link_to "Novo contrato", new_contrato_path %>
