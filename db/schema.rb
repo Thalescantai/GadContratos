@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_06_10_154811) do
+ActiveRecord::Schema[7.2].define(version: 2025_06_16_214258) do
   create_table "contratos", force: :cascade do |t|
     t.string "numero_identificacao"
     t.string "objeto"
@@ -27,5 +27,24 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_10_154811) do
     t.date "data_vencimento"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "nome"
+    t.decimal "valor_contratacao"
   end
+
+  create_table "empenhos", force: :cascade do |t|
+    t.integer "contrato_id", null: false
+    t.string "identificacao_empenho"
+    t.string "elemento_despesa"
+    t.string "fonte_pagadora"
+    t.date "data_emissao"
+    t.date "data_ciencia_fornecedor"
+    t.integer "ano_exercicio"
+    t.integer "categoria"
+    t.text "descricao_elemento_despesa"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contrato_id"], name: "index_empenhos_on_contrato_id"
+  end
+
+  add_foreign_key "empenhos", "contratos"
 end

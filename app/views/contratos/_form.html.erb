@@ -26,14 +26,30 @@
         <div class="invalid-feedback">Por favor, descreva o objeto do contrato.</div>
       </div>
 
-      <div class="mb-3">
-        <%= form.label :tipo_contrato, class: "form-label fw-bold" %>
-        <%= form.select :tipo_contrato, 
-                       Contrato.tipo_contratos.keys.map { |t| [t.humanize, t] },
-                       { include_blank: "Selecione..." },
-                       { class: "form-select", required: true } %>
-        <div class="invalid-feedback">Por favor, selecione o tipo de contrato.</div>
-      </div>
+      <div class="mb-3"> 
+  <%= form.label :tipo_contrato, class: "form-label fw-bold" %>
+  <%= form.select :tipo_contrato, 
+                  [
+                    ['Pregão', 'pregao'],
+                    ['Contratação Direta', 'contratacao_direta'],
+                    ['Licitação', 'licitacao'],
+                    ['Inexigibilidade de Licitação', 'inexigibilidade_de_licitacao']
+                  ],
+                  { include_blank: "Selecione..." },
+                  { class: "form-select", required: true } %>
+  <div class="invalid-feedback">Por favor, selecione o tipo de contrato.</div>
+</div>
+
+
+<div class="mb-3">
+  <%= form.label :valor_contratacao, class: "form-label fw-bold" %>
+  <%= form.number_field :valor_contratacao, 
+                        class: "form-control", 
+                        step: "0.01", 
+                        min: 0, 
+                        required: true %>
+  <div class="invalid-feedback">Por favor, insira o valor da contratação.</div>
+</div>
 
       <div class="mb-3">
         <%= form.label :numero_sei, class: "form-label fw-bold" %>

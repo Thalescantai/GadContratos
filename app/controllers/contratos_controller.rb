@@ -65,16 +65,16 @@ class ContratosController < ApplicationController
       format.pdf do
         render pdf: "relatorio_contratos",
                template: "contratos/relatorio",
-               formats: [:html],
-               layout: 'pdf'
+               formats: [ :html ],
+               layout: "pdf"
       end
     end
   end
 
   # GET /contratos/vencendo
   def vencendo
-    @contratos = Contrato.where("data_vencimento BETWEEN ? AND ?", 
-                               Date.today, 
+    @contratos = Contrato.where("data_vencimento BETWEEN ? AND ?",
+                               Date.today,
                                30.days.from_now)
                          .order(data_vencimento: :asc)
   end
@@ -105,19 +105,20 @@ class ContratosController < ApplicationController
 
   def contrato_params
     params.require(:contrato).permit(
-      :numero_identificacao, 
-      :objeto, 
-      :tipo_contrato, 
-      :numero_sei, 
-      :unidade_gestora, 
-      :modalidade_licitacao, 
-      :interesse_renovar, 
-      :categoria, 
-      :assinatura_contrato, 
-      :duracao_meses, 
-      :status, 
-      :data_inicio, 
-      :data_vencimento
+      :numero_identificacao,
+      :objeto,
+      :tipo_contrato,
+      :numero_sei,
+      :unidade_gestora,
+      :modalidade_licitacao,
+      :interesse_renovar,
+      :categoria,
+      :assinatura_contrato,
+      :duracao_meses,
+      :status,
+      :data_inicio,
+      :data_vencimento,
+      :valor_contratacao
     )
   end
 end
