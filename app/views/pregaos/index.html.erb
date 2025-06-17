@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Pregaos" %>
+
+<h1>Pregaos</h1>
+
+<div id="pregaos">
+  <% @pregaos.each do |pregao| %>
+    <%= render pregao %>
+    <p>
+      <%= link_to "Show this pregao", pregao %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New pregao", new_pregao_path %>

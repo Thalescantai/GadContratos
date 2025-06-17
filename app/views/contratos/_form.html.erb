@@ -28,12 +28,6 @@
     </div>
 
     <div class="col-md-6 mb-3">
-      <%= form.label :objeto, class: "form-label fw-bold" %>
-      <%= form.text_area :objeto, class: "form-control", rows: 3, required: true %>
-      <div class="invalid-feedback">Por favor, descreva o objeto do contrato.</div>
-    </div>
-
-    <div class="col-md-6 mb-3">
       <%= form.label :unidade_gestora, class: "form-label fw-bold" %>
       <%= form.text_field :unidade_gestora, class: "form-control", required: true %>
       <div class="invalid-feedback">Por favor, informe a unidade gestora.</div>
@@ -51,31 +45,7 @@
       <div class="invalid-feedback">Por favor, selecione o tipo de contrato.</div>
     </div>
 
-    <div class="col-md-6 mb-3">
-      <%= form.label :valor_contratacao, class: "form-label fw-bold" %>
-      <%= form.number_field :valor_contratacao, 
-                            class: "form-control", 
-                            step: "0.01", 
-                            min: 0, 
-                            required: true %>
-      <div class="invalid-feedback">Por favor, insira o valor da contratação.</div>
-    </div>
-
-    <div class="col-md-6 mb-3">
-      <%= form.label :modalidade_licitacao, class: "form-label fw-bold" %>
-      <%= form.text_field :modalidade_licitacao, class: "form-control", required: true %>
-      <div class="invalid-feedback">Por favor, informe a modalidade de licitação.</div>
-    </div>
-
-    <div class="col-md-6 mb-3">
-      <%= form.label :interesse_renovar, class: "form-label fw-bold" %>
-      <%= form.select :interesse_renovar, 
-                      options_for_select(["Sim", "Não", "A definir"], contrato.interesse_renovar),
-                      { include_blank: "Selecione..." },
-                      { class: "form-select" } %>
-    </div>
-
-    <div class="col-md-6 mb-3">
+     <div class="col-md-6 mb-3">
       <%= form.label :categoria, class: "form-label fw-bold" %>
       <%= form.select :categoria,
                       [['Licenças', 'Licenças'],
@@ -88,6 +58,7 @@
       <div class="invalid-feedback">Por favor, selecione a categoria.</div>
     </div>
 
+    
     <div class="col-md-6 mb-3">
       <%= form.label :status, class: "form-label fw-bold" %>
       <%= form.select :status, 
@@ -96,27 +67,96 @@
                       { class: "form-select" } %>
     </div>
 
-    <div class="col-md-6 mb-3">
-      <%= form.label :assinatura_contrato, class: "form-label fw-bold" %>
-      <%= form.date_field :assinatura_contrato, class: "form-control" %>
+    <div class="section mb-12">Detalhamento</div>
+    
+     <div class="col-md-6 mb-3">
+      <%= form.label :objeto, class: "form-label fw-bold" %>
+      <%= form.text_area :objeto, class: "form-control", rows: 3, required: true %>
+      <div class="invalid-feedback">Por favor, descreva o objeto do contrato.</div>
     </div>
-
+    
     <div class="col-md-6 mb-3">
       <%= form.label :duracao_meses, class: "form-label fw-bold" %>
       <%= form.number_field :duracao_meses, class: "form-control" %>
     </div>
-
+    
+    <div class="col-md-6 mb-3">
+      <%= form.label :valor_contratacao, class: "form-label fw-bold" %>
+      <%= form.number_field :valor_contratacao, 
+                            class: "form-control", 
+                            step: "0.01", 
+                            min: 0, 
+                            required: true %>
+      <div class="invalid-feedback">Por favor, insira o valor da contratação.</div>
+    </div>
+    
     <div class="col-md-6 mb-3">
       <%= form.label :data_inicio, class: "form-label fw-bold" %>
       <%= form.date_field :data_inicio, class: "form-control", required: true %>
       <div class="invalid-feedback">Por favor, informe a data de início.</div>
     </div>
-
     <div class="col-md-6 mb-3">
       <%= form.label :data_vencimento, class: "form-label fw-bold" %>
       <%= form.date_field :data_vencimento, class: "form-control", required: true %>
       <div class="invalid-feedback">Por favor, informe a data de vencimento.</div>
     </div>
+    <div class="section mb-12">Licitção</div>
+    <div class="col-md-6 mb-3">
+  <%= form.label :modalidade_licitacao, class: "form-label fw-bold" %>
+  <%= form.select :modalidade_licitacao, 
+                  ['Concurso',
+                   'Concorrência',
+                   'Contratação Direta',
+                   'Diálogo Competitivo',
+                   'Dispensa de Licitação',
+                   'Leilão',
+                   'Pregão',
+                   'Inexigibilidade de Licitação'],
+                  { include_blank: "Selecione..." },
+                  { class: "form-select", required: true } %>
+  <div class="invalid-feedback">Por favor, informe a modalidade de licitação.</div>
+</div>
+
+
+    <div class="col-md-6 mb-3">
+      <%= form.label :interesse_renovar, class: "form-label fw-bold" %>
+      <%= form.select :interesse_renovar, 
+                      options_for_select(["Sim", "Não", "A definir"], contrato.interesse_renovar),
+                      { include_blank: "Selecione..." },
+                      { class: "form-select" } %>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <%= form.label :assinatura_contrato, class: "form-label fw-bold" %>
+      <%= form.date_field :assinatura_contrato, class: "form-control" %>
+    </div>
+    <%= form.fields_for :pregao do |pregao_fields| %>
+  <div class="col-md-6 mb-3">
+    <%= pregao_fields.label :numero, class: "form-label fw-bold" %>
+    <%= pregao_fields.text_field :numero, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= pregao_fields.label :ano, class: "form-label fw-bold" %>
+    <%= pregao_fields.number_field :ano, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+  <%= pregao_fields.label :tipo_registro_preco, "Registro de preço?", class: "form-label fw-bold" %>
+  <%= pregao_fields.select :tipo_registro_preco,
+        options_for_select([['Não', 'f'], ['Sim', 't']], pregao_fields.object.tipo_registro_preco),
+        { include_blank: "Selecione uma opção" },
+        { class: "form-select", id: 'tipo-registro-preco', onChange: 'habilitarAtaRegistroDePreco()' } %>
+</div>
+
+
+  <div class="mb-3">
+    <%= pregao_fields.label :ata_registro_preco, "ARP", class: "form-label fw-bold" %>
+    <%= pregao_fields.text_field :ata_registro_preco, class: "form-control" %>
+  </div>
+<% end %>
+
+    
   </div>
 </div>
 

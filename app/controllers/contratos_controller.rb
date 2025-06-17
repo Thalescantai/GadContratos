@@ -14,10 +14,13 @@ class ContratosController < ApplicationController
   # GET /contratos/new
   def new
     @contrato = Contrato.new
+    @contrato.build_pregao
   end
 
   # GET /contratos/1/edit
+  # GET /contratos/1/edit
   def edit
+    @contrato.build_pregao unless @contrato.pregao
   end
 
   # POST /contratos or /contratos.json
@@ -105,21 +108,24 @@ class ContratosController < ApplicationController
   end
 
   def contrato_params
-    params.require(:contrato).permit(
-      :numero_identificacao,
-      :objeto,
-      :tipo_contrato,
-      :numero_sei,
-      :unidade_gestora,
-      :modalidade_licitacao,
-      :interesse_renovar,
-      :categoria,
-      :assinatura_contrato,
-      :duracao_meses,
-      :status,
-      :data_inicio,
-      :data_vencimento,
-      :valor_contratacao
-    )
-  end
+  params.require(:contrato).permit(
+    :numero_identificacao,
+    :objeto,
+    :tipo_contrato,
+    :numero_sei,
+    :unidade_gestora,
+    :modalidade_licitacao,
+    :interesse_renovar,
+    :categoria,
+    :assinatura_contrato,
+    :duracao_meses,
+    :status,
+    :data_inicio,
+    :data_vencimento,
+    :valor_contratacao,
+    pregao_attributes: [
+      :id, :numero, :ano, :tipo_registro_preco, :ata_registro_preco
+    ]
+  )
+end
 end

@@ -50,6 +50,22 @@
 
         <dt class="col-sm-3">Data Vencimento</dt>
         <dd class="col-sm-9"><%= format_date(@contrato.data_vencimento) %></dd>
+         <% if @contrato.pregao.present? %>
+          <hr class="my-4">
+          <dt class="col-sm-12 fw-bold">Informações do Pregão</dt>
+
+          <dt class="col-sm-3">Número do Pregão</dt>
+          <dd class="col-sm-9"><%= @contrato.pregao.numero %></dd>
+
+          <dt class="col-sm-3">Ano</dt>
+          <dd class="col-sm-9"><%= @contrato.pregao.ano %></dd>
+
+          <dt class="col-sm-3">Tipo de Registro de Preço</dt>
+          <dd class="col-sm-9"><%= @contrato.pregao.tipo_registro_preco %></dd>
+
+          <dt class="col-sm-3">Ata de Registro de Preço</dt>
+          <dd class="col-sm-9"><%= @contrato.pregao.ata_registro_preco %></dd>
+        <% end %>
       </dl>
     </div>
 

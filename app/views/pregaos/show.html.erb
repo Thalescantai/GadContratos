@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @pregao %>
+
+<div>
+  <%= link_to "Edit this pregao", edit_pregao_path(@pregao) %> |
+  <%= link_to "Back to pregaos", pregaos_path %>
+
+  <%= button_to "Destroy this pregao", @pregao, method: :delete %>
+</div>
