@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_06_17_181445) do
+ActiveRecord::Schema[7.2].define(version: 2025_06_18_033012) do
   create_table "contratos", force: :cascade do |t|
     t.string "numero_identificacao"
     t.string "objeto"
@@ -48,6 +48,16 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_17_181445) do
     t.index ["contrato_id"], name: "index_empenhos_on_contrato_id"
   end
 
+  create_table "itens_contratos", force: :cascade do |t|
+    t.string "item"
+    t.integer "quantidade"
+    t.decimal "valor_unitario", precision: 10, scale: 2
+    t.integer "contrato_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contrato_id"], name: "index_itens_contratos_on_contrato_id"
+  end
+
   create_table "pregaos", force: :cascade do |t|
     t.string "numero"
     t.integer "ano"
@@ -59,4 +69,5 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_17_181445) do
 
   add_foreign_key "contratos", "pregaos"
   add_foreign_key "empenhos", "contratos"
+  add_foreign_key "itens_contratos", "contratos"
 end

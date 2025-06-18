@@ -1,0 +1,19 @@
+<div class="nested-fields">
+  <div class="row mb-3">
+    <div class="col-4 col-sm-5">
+      <%= f.label :item, class: "form-label" %>
+      <%= f.text_field :item, class: "form-control" %>
+    </div>
+    <div class="col-2 col-sm-2">
+      <%= f.label :quantidade, class: "form-label" %>
+      <%= f.number_field :quantidade, class: "form-control" %>
+    </div>
+    <div class="col-4 col-sm-4">
+      <%= f.label :valor_unitario, "Valor unitário", class: "form-label" %>
+      <%= f.number_field :valor_unitario, class: "form-control", placeholder: "R$" %>
+    </div>
+    <div class="col-1 col-sm-1" style="padding-top: 30px">
+      <%= link_to_remove_association "<i class='fa-regular fa-trash-can fa-lg' style='color: #e2031a;'></i>".html_safe, f %>
+    </div>
+  </div>
+</div>

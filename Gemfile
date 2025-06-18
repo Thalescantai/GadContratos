@@ -21,6 +21,8 @@ gem "wkhtmltopdf-binary"
 
 gem "flatpickr_rails", "~> 1.1"
 gem "pagy"
+gem "cocoon"
+
 
 
 # Opcional: Ícones (como Font Awesome)
