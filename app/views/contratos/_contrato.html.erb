@@ -50,7 +50,8 @@
 
         <dt class="col-sm-3">Data Vencimento</dt>
         <dd class="col-sm-9"><%= format_date(@contrato.data_vencimento) %></dd>
-         <% if @contrato.pregao.present? %>
+        
+        <% if @contrato.pregao.present? %>
           <hr class="my-4">
           <dt class="col-sm-12 fw-bold">Informações do Pregão</dt>
 
@@ -67,6 +68,41 @@
           <dd class="col-sm-9"><%= @contrato.pregao.ata_registro_preco %></dd>
         <% end %>
       </dl>
+      
+      <!-- Seção de Itens do Contrato -->
+      <% if @contrato.itens_contrato.any? %>
+        <hr class="my-4">
+        <h5 class="mb-3">Itens do Contrato</h5>
+        
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th class="text-end">Quantidade</th>
+                <th class="text-end">Valor Unitário</th>
+                <th class="text-end">Valor Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @contrato.itens_contrato.each do |item| %>
+                <tr>
+                  <td><%= item.item %></td>
+                  <td class="text-end"><%= item.quantidade %></td>
+                  <td class="text-end"><%= formatar_dinheiro(item.valor_unitario) %></td>
+                  <td class="text-end"><%= formatar_dinheiro(item.quantidade * item.valor_unitario) %></td>
+                </tr>
+              <% end %>
+              <tr class="fw-bold">
+                <td colspan="3" class="text-end">Total Geral:</td>
+                <td class="text-end">
+                  <%= formatar_dinheiro(@contrato.itens_contrato.sum { |item| item.quantidade * item.valor_unitario }) %>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      <% end %>
     </div>
 
     <div class="card-footer d-flex justify-content-end gap-2">

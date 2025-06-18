@@ -163,10 +163,16 @@
 
 <div class="row container-fluid">
   <div class="col-md-12 d-flex justify-content-center">
-<%= link_to_add_association "<i class='fa fa-plus position-left me-1'></i>Adicionar".html_safe,
-    form, :itens_contrato,
+ <%= link_to_add_association(
+    "<i class='fa fa-plus position-left me-1'></i>Adicionar".html_safe,
+    form,
+    :itens_contrato,
     class: "btn btn-sm btn-outline-primary border-transparent mb-2",
-    data: { association_insertion_node: '.itens_contrato', association_insertion_method: :append } %>
+    data: {
+      association_insertion_node: '#itens-container',
+      association_insertion_method: 'append'
+    }
+  ) %>
 
   </div>
 </div>
