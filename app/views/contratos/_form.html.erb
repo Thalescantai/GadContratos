@@ -100,7 +100,7 @@
       <%= form.date_field :data_vencimento, class: "form-control", required: true %>
       <div class="invalid-feedback">Por favor, informe a data de vencimento.</div>
     </div>
-    <div class="section mb-12">Licitção</div>
+    <div class="section mb-12">Licitação</div>
     <div class="col-md-6 mb-3">
   <%= form.label :modalidade_licitacao, class: "form-label fw-bold" %>
   <%= form.select :modalidade_licitacao, 
@@ -149,12 +149,12 @@
         { class: "form-select", id: 'tipo-registro-preco', onChange: 'habilitarAtaRegistroDePreco()' } %>
 </div>
 
-
   <div class="mb-3">
     <%= pregao_fields.label :ata_registro_preco, "ARP", class: "form-label fw-bold" %>
     <%= pregao_fields.text_field :ata_registro_preco, class: "form-control" %>
   </div>
 <% end %>
+<div class="section mb-12">Detalhes do Objeto</div>
 
     
   </div>
