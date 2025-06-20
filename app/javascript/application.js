@@ -1,4 +1,8 @@
 // Configure your import map in config/importmap.rb. Read more: https://github.com/rails/importmap-rails
 import "@hotwired/turbo-rails"
 import "controllers"
-import "cocoon-js"; // com importmap ou jsbundling-rails
+import "jquery"
+import "jquery_ujs"
+import "@nathanvda/cocoon"
+
+console.log($) // Log jQuery version to console

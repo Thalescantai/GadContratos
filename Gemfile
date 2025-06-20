@@ -21,6 +21,7 @@ gem "wkhtmltopdf-binary"
 
 gem "flatpickr_rails", "~> 1.1"
 gem "pagy"
+gem "jquery-rails"
 gem "cocoon"
 
 
