@@ -8,3 +8,4 @@ pin_all_from "app/javascript/controllers", under: "controllers"
 pin "jquery", to: "jquery.min.js", preload: true
 pin "jquery_ujs", to: "jquery_ujs.js", preload: true
 pin "@nathanvda/cocoon", to: "@nathanvda--cocoon.js" # @1.2.14
+pin "imask", to: "https://ga.jspm.io/npm:imask@7.6.1/esm/index.js"
