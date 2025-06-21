@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_06_18_033012) do
+ActiveRecord::Schema[7.2].define(version: 2025_06_21_183234) do
   create_table "contratos", force: :cascade do |t|
     t.string "numero_identificacao"
     t.string "objeto"
@@ -30,6 +30,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_18_033012) do
     t.string "nome"
     t.decimal "valor_contratacao"
     t.integer "pregao_id"
+    t.integer "fornecedor_id"
+    t.index ["fornecedor_id"], name: "index_contratos_on_fornecedor_id"
     t.index ["pregao_id"], name: "index_contratos_on_pregao_id"
   end
 
@@ -46,6 +48,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_18_033012) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["contrato_id"], name: "index_empenhos_on_contrato_id"
+  end
+
+  create_table "fornecedors", force: :cascade do |t|
+    t.string "nome"
+    t.string "cnpj"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "itens_contratos", force: :cascade do |t|
@@ -67,6 +76,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_18_033012) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "contratos", "fornecedors"
   add_foreign_key "contratos", "pregaos"
   add_foreign_key "empenhos", "contratos"
   add_foreign_key "itens_contratos", "contratos"

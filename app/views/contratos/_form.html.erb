@@ -175,6 +175,21 @@
     ) %>
   </div>
 </div>
+<div class="section mb-12">Fornecedor</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <%= label_tag :fornecedor_nome, "Nome do Fornecedor", class: "form-label fw-bold" %>
+    <%= text_field_tag :fornecedor_nome, params[:fornecedor_nome], class: "form-control", required: true %>
+    <div class="invalid-feedback">Informe o nome do fornecedor.</div>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :fornecedor_cnpj, "CNPJ", class: "form-label fw-bold" %>
+    <%= text_field_tag :fornecedor_cnpj, params[:fornecedor_cnpj], class: "form-control", required: true %>
+    <div class="invalid-feedback">Informe o CNPJ do fornecedor.</div>
+  </div>
+</div>
+
 
     
   </div>

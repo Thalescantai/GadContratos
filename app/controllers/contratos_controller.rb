@@ -41,18 +41,35 @@ class ContratosController < ApplicationController
     end
   end
 
-  # PATCH/PUT /contratos/1 or /contratos/1.json
-  def update
-    respond_to do |format|
-      if @contrato.update(contrato_params)
-        format.html { redirect_to @contrato, notice: "Contrato atualizado com sucesso." }
-        format.json { render :show, status: :ok, location: @contrato }
-      else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @contrato.errors, status: :unprocessable_entity }
-      end
+ # PATCH/PUT /contratos/1 or /contratos/1.json
+ def update
+  # Pega os parâmetros do fornecedor (podem vir vazios)
+  fornecedor_nome = params[:fornecedor_nome].to_s.strip
+  fornecedor_cnpj = params[:fornecedor_cnpj].to_s.strip
+
+  # Só cria ou associa fornecedor se o CNPJ estiver presente
+  if fornecedor_cnpj.present?
+    fornecedor = Fornecedor.find_or_create_by(cnpj: fornecedor_cnpj) do |f|
+      f.nome = fornecedor_nome.presence || "Fornecedor sem nome"
+    end
+    @contrato.fornecedor = fornecedor
+  else
+    # Se não tiver CNPJ, desvincula fornecedor do contrato
+    @contrato.fornecedor = nil
+  end
+
+  respond_to do |format|
+    if @contrato.update(contrato_params.except(:fornecedor_id))
+      format.html { redirect_to @contrato, notice: "Contrato atualizado com sucesso." }
+      format.json { render :show, status: :ok, location: @contrato }
+    else
+      format.html { render :edit, status: :unprocessable_entity }
+      format.json { render json: @contrato.errors, status: :unprocessable_entity }
     end
   end
+  end
+
+
 
   # DELETE /contratos/1 or /contratos/1.json
   def destroy
@@ -126,10 +143,11 @@ class ContratosController < ApplicationController
     :data_inicio,
     :data_vencimento,
     :valor_contratacao,
+    :fornecedor_id,
     pregao_attributes: [
       :id, :numero, :ano, :tipo_registro_preco, :ata_registro_preco
     ],
     itens_contrato_attributes: [ :id, :item, :quantidade, :valor_unitario, :_destroy ]
-    )
-end
+  )
+  end
 end
