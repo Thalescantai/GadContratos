@@ -27,27 +27,11 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_21_183234) do
     t.date "data_vencimento"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "nome"
     t.decimal "valor_contratacao"
     t.integer "pregao_id"
     t.integer "fornecedor_id"
     t.index ["fornecedor_id"], name: "index_contratos_on_fornecedor_id"
     t.index ["pregao_id"], name: "index_contratos_on_pregao_id"
-  end
-
-  create_table "empenhos", force: :cascade do |t|
-    t.integer "contrato_id", null: false
-    t.string "identificacao_empenho"
-    t.string "elemento_despesa"
-    t.string "fonte_pagadora"
-    t.date "data_emissao"
-    t.date "data_ciencia_fornecedor"
-    t.integer "ano_exercicio"
-    t.integer "categoria"
-    t.text "descricao_elemento_despesa"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["contrato_id"], name: "index_empenhos_on_contrato_id"
   end
 
   create_table "fornecedors", force: :cascade do |t|
@@ -78,6 +62,5 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_21_183234) do
 
   add_foreign_key "contratos", "fornecedors"
   add_foreign_key "contratos", "pregaos"
-  add_foreign_key "empenhos", "contratos"
   add_foreign_key "itens_contratos", "contratos"
 end

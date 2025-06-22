@@ -28,18 +28,29 @@ class ContratosController < ApplicationController
 
   # POST /contratos or /contratos.json
   def create
-    @contrato = Contrato.new(contrato_params)
+  @contrato = Contrato.new(contrato_params.except(:fornecedor_id))
 
-    respond_to do |format|
-      if @contrato.save
-        format.html { redirect_to @contrato, notice: "Contrato criado com sucesso." }
-        format.json { render :show, status: :created, location: @contrato }
-      else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @contrato.errors, status: :unprocessable_entity }
-      end
+  fornecedor_nome = params[:fornecedor_nome].to_s.strip
+  fornecedor_cnpj = params[:fornecedor_cnpj].to_s.strip
+
+  if fornecedor_cnpj.present?
+    fornecedor = Fornecedor.find_or_create_by(cnpj: fornecedor_cnpj) do |f|
+      f.nome = fornecedor_nome.presence || "Fornecedor sem nome"
+    end
+    @contrato.fornecedor = fornecedor
+  end
+
+  respond_to do |format|
+    if @contrato.save
+      format.html { redirect_to @contrato, notice: "Contrato criado com sucesso." }
+      format.json { render :show, status: :created, location: @contrato }
+    else
+      format.html { render :new, status: :unprocessable_entity }
+      format.json { render json: @contrato.errors, status: :unprocessable_entity }
     end
   end
+end
+
 
  # PATCH/PUT /contratos/1 or /contratos/1.json
  def update
