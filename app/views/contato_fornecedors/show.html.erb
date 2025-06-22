@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @contato_fornecedor %>
+
+<div>
+  <%= link_to "Edit this contato fornecedor", edit_contato_fornecedor_path(@contato_fornecedor) %> |
+  <%= link_to "Back to contato fornecedors", contato_fornecedors_path %>
+
+  <%= button_to "Destroy this contato fornecedor", @contato_fornecedor, method: :delete %>
+</div>

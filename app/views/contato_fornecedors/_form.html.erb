@@ -1,0 +1,37 @@
+<%= form_with(model: contato_fornecedor) do |form| %>
+  <% if contato_fornecedor.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(contato_fornecedor.errors.count, "error") %> prohibited this contato_fornecedor from being saved:</h2>
+
+      <ul>
+        <% contato_fornecedor.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nome, style: "display: block" %>
+    <%= form.text_field :nome %>
+  </div>
+
+  <div>
+    <%= form.label :email, style: "display: block" %>
+    <%= form.text_field :email %>
+  </div>
+
+  <div>
+    <%= form.label :telefone, style: "display: block" %>
+    <%= form.text_field :telefone %>
+  </div>
+
+  <div>
+    <%= form.label :contrato_id, style: "display: block" %>
+    <%= form.text_field :contrato_id %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

@@ -16,6 +16,7 @@ class ContratosController < ApplicationController
     @contrato = Contrato.new
     @contrato.build_pregao
     @contrato.itens_contrato.build
+    @contrato.contato_fornecedors.build
   end
 
   # GET /contratos/1/edit
@@ -24,6 +25,7 @@ class ContratosController < ApplicationController
     @contrato = Contrato.find(params[:id])
     @contrato.build_pregao unless @contrato.pregao
     @contrato.itens_contrato.build if @contrato.itens_contrato.empty?
+    @contrato.contato_fornecedors.build if @contrato.contato_fornecedors.empty?
   end
 
   # POST /contratos or /contratos.json
@@ -158,7 +160,8 @@ end
     pregao_attributes: [
       :id, :numero, :ano, :tipo_registro_preco, :ata_registro_preco
     ],
-    itens_contrato_attributes: [ :id, :item, :quantidade, :valor_unitario, :_destroy ]
+    itens_contrato_attributes: [ :id, :item, :quantidade, :valor_unitario, :_destroy ],
+     contato_fornecedors_attributes: [ :id, :nome, :email, :telefone, :_destroy ]
   )
   end
 end

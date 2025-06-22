@@ -189,6 +189,27 @@
     <div class="invalid-feedback">Informe o CNPJ do fornecedor.</div>
   </div>
 </div>
+<div class="section mb-12">Contatos do Fornecedor</div>
+<div id="contatos-container">
+  <%= form.fields_for :contato_fornecedors do |contato| %>
+    <%= render 'contato_fornecedor_fields', f: contato %>
+  <% end %>
+</div>
+
+<div class="row container-fluid">
+  <div class="col-md-12 d-flex justify-content-center">
+    <%= link_to_add_association(
+      "<i class='fa fa-plus position-left me-1'></i>Adicionar Contato".html_safe,
+      form,
+      :contato_fornecedors,
+      class: "btn btn-sm btn-outline-primary border-transparent mb-2",
+      data: {
+        association_insertion_node: '#contatos-container',
+        association_insertion_method: 'append'
+      }
+    ) %>
+  </div>
+</div>
 
 
     

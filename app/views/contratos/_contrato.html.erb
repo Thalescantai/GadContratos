@@ -113,6 +113,32 @@
           <dt class="col-sm-3">CNPJ</dt>
           <dd class="col-sm-9"><%= @contrato.fornecedor.cnpj %></dd>
       <% end %>
+      <% if @contrato.contato_fornecedors.any? %>
+  <hr class="my-4">
+  <h5 class="mb-3">Contatos do Fornecedor</h5>
+
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Email</th>
+          <th>Telefone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @contrato.contato_fornecedors.each do |contato| %>
+          <tr>
+            <td><%= contato.nome.presence || '-' %></td>
+            <td><%= contato.email.presence || '-' %></td>
+            <td><%= contato.telefone.presence || '-' %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
 
     </div>
 

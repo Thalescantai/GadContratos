@@ -1,0 +1,14 @@
+<div class="nested-fields row g-2 border rounded p-3 mb-3 position-relative">
+  <div class="col-md-4">
+    <%= f.text_field :nome, placeholder: "Nome", class: "form-control", label: false %>
+  </div>
+  <div class="col-md-4">
+    <%= f.email_field :email, placeholder: "Email", class: "form-control", label: false %>
+  </div>
+  <div class="col-md-3">
+    <%= f.telephone_field :telefone, placeholder: "Telefone", class: "form-control", label: false %>
+  </div>
+  <div class="col-md-1 d-flex align-items-center justify-content-end">
+    <%= link_to_remove_association "<i class='fa fa-trash'></i>".html_safe, f, class: "btn btn-outline-danger btn-sm" %>
+  </div>
+</div>
