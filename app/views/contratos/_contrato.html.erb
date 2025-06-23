@@ -137,6 +137,39 @@
       </tbody>
     </table>
   </div>
+  <% if @contrato.fiscal_contratos.any? %>
+  <hr class="my-4">
+  <h5 class="mb-3">Fiscal do Contrato</h5>
+
+  <% fiscal = @contrato.fiscal_contratos.first %>
+
+  <dl class="row">
+    <dt class="col-sm-3">Fiscal</dt>
+    <dd class="col-sm-9"><%= fiscal.fiscal.presence || '-' %></dd>
+
+    <dt class="col-sm-3">CPF do Fiscal</dt>
+    <dd class="col-sm-9"><%= fiscal.cpf_fiscal.presence || '-' %></dd>
+
+    <dt class="col-sm-3">Setor do Fiscal</dt>
+    <dd class="col-sm-9"><%= fiscal.setor_fiscal.presence || '-' %></dd>
+
+    <dt class="col-sm-3">Email do Fiscal</dt>
+    <dd class="col-sm-9"><%= fiscal.fiscal_email.presence || '-' %></dd>
+
+    <dt class="col-sm-3">Suplente</dt>
+    <dd class="col-sm-9"><%= fiscal.suplente.presence || '-' %></dd>
+
+    <dt class="col-sm-3">CPF do Suplente</dt>
+    <dd class="col-sm-9"><%= fiscal.cpf_suplente.presence || '-' %></dd>
+
+    <dt class="col-sm-3">Setor do Suplente</dt>
+    <dd class="col-sm-9"><%= fiscal.setor_suplente.presence || '-' %></dd>
+
+    <dt class="col-sm-3">Email do Suplente</dt>
+    <dd class="col-sm-9"><%= fiscal.email_suplente.presence || '-' %></dd>
+  </dl>
+<% end %>
+
 <% end %>
 
 

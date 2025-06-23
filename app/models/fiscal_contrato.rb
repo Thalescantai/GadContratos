@@ -1,0 +1,2 @@
+class FiscalContrato < ApplicationRecord
+end

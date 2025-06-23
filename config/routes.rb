@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :fiscal_contratos
   resources :contato_fornecedors
   resources :fornecedors
   resources :pregaos

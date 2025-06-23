@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Fiscal contratos" %>
+
+<h1>Fiscal contratos</h1>
+
+<div id="fiscal_contratos">
+  <% @fiscal_contratos.each do |fiscal_contrato| %>
+    <%= render fiscal_contrato %>
+    <p>
+      <%= link_to "Show this fiscal contrato", fiscal_contrato %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New fiscal contrato", new_fiscal_contrato_path %>

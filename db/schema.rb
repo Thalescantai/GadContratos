@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_06_22_192637) do
+ActiveRecord::Schema[7.2].define(version: 2025_06_23_162327) do
   create_table "contato_fornecedors", force: :cascade do |t|
     t.string "nome"
     t.string "email"
@@ -44,6 +44,21 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_22_192637) do
     t.index ["pregao_id"], name: "index_contratos_on_pregao_id"
   end
 
+  create_table "fiscal_contratos", force: :cascade do |t|
+    t.string "fiscal"
+    t.string "cpf_fiscal"
+    t.string "setor_fiscal"
+    t.string "fiscal_email"
+    t.string "suplente"
+    t.string "cpf_suplente"
+    t.string "setor_suplente"
+    t.string "email_suplente"
+    t.integer "contrato_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contrato_id"], name: "index_fiscal_contratos_on_contrato_id"
+  end
+
   create_table "fornecedors", force: :cascade do |t|
     t.string "nome"
     t.string "cnpj"
@@ -73,5 +88,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_06_22_192637) do
   add_foreign_key "contato_fornecedors", "contratos"
   add_foreign_key "contratos", "fornecedors"
   add_foreign_key "contratos", "pregaos"
+  add_foreign_key "fiscal_contratos", "contratos"
   add_foreign_key "itens_contratos", "contratos"
 end

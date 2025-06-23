@@ -1,0 +1,62 @@
+<%= form_with(model: fiscal_contrato) do |form| %>
+  <% if fiscal_contrato.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(fiscal_contrato.errors.count, "error") %> prohibited this fiscal_contrato from being saved:</h2>
+
+      <ul>
+        <% fiscal_contrato.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :fiscal, style: "display: block" %>
+    <%= form.text_field :fiscal %>
+  </div>
+
+  <div>
+    <%= form.label :cpf_fiscal, style: "display: block" %>
+    <%= form.text_field :cpf_fiscal %>
+  </div>
+
+  <div>
+    <%= form.label :setor_fiscal, style: "display: block" %>
+    <%= form.text_field :setor_fiscal %>
+  </div>
+
+  <div>
+    <%= form.label :fiscal_email, style: "display: block" %>
+    <%= form.text_field :fiscal_email %>
+  </div>
+
+  <div>
+    <%= form.label :suplente, style: "display: block" %>
+    <%= form.text_field :suplente %>
+  </div>
+
+  <div>
+    <%= form.label :cpf_suplente, style: "display: block" %>
+    <%= form.text_field :cpf_suplente %>
+  </div>
+
+  <div>
+    <%= form.label :setor_suplente, style: "display: block" %>
+    <%= form.text_field :setor_suplente %>
+  </div>
+
+  <div>
+    <%= form.label :email_suplente, style: "display: block" %>
+    <%= form.text_field :email_suplente %>
+  </div>
+
+  <div>
+    <%= form.label :contrato_id, style: "display: block" %>
+    <%= form.text_field :contrato_id %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

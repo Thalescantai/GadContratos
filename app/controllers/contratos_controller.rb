@@ -29,7 +29,7 @@ class ContratosController < ApplicationController
   end
 
   # POST /contratos or /contratos.json
-  def create
+def create
   @contrato = Contrato.new(contrato_params.except(:fornecedor_id))
 
   fornecedor_nome = params[:fornecedor_nome].to_s.strip
@@ -44,6 +44,21 @@ class ContratosController < ApplicationController
 
   respond_to do |format|
     if @contrato.save
+      # Cria o fiscal_contrato se qualquer campo for preenchido
+      if fiscal_params_present?
+        FiscalContrato.create(
+          contrato_id: @contrato.id,
+          fiscal: params[:fiscal],
+          cpf_fiscal: params[:cpf_fiscal],
+          setor_fiscal: params[:setor_fiscal],
+          fiscal_email: params[:fiscal_email],
+          suplente: params[:suplente],
+          cpf_suplente: params[:cpf_suplente],
+          setor_suplente: params[:setor_suplente],
+          email_suplente: params[:email_suplente]
+        )
+      end
+
       format.html { redirect_to @contrato, notice: "Contrato criado com sucesso." }
       format.json { render :show, status: :created, location: @contrato }
     else
@@ -54,25 +69,38 @@ class ContratosController < ApplicationController
 end
 
 
+
  # PATCH/PUT /contratos/1 or /contratos/1.json
- def update
-  # Pega os parâmetros do fornecedor (podem vir vazios)
+def update
   fornecedor_nome = params[:fornecedor_nome].to_s.strip
   fornecedor_cnpj = params[:fornecedor_cnpj].to_s.strip
 
-  # Só cria ou associa fornecedor se o CNPJ estiver presente
   if fornecedor_cnpj.present?
     fornecedor = Fornecedor.find_or_create_by(cnpj: fornecedor_cnpj) do |f|
       f.nome = fornecedor_nome.presence || "Fornecedor sem nome"
     end
     @contrato.fornecedor = fornecedor
   else
-    # Se não tiver CNPJ, desvincula fornecedor do contrato
     @contrato.fornecedor = nil
   end
 
   respond_to do |format|
     if @contrato.update(contrato_params.except(:fornecedor_id))
+      # Atualiza ou cria fiscal_contrato
+      if fiscal_params_present?
+        fiscal = @contrato.fiscal_contratos.first_or_initialize
+        fiscal.update(
+          fiscal: params[:fiscal],
+          cpf_fiscal: params[:cpf_fiscal],
+          setor_fiscal: params[:setor_fiscal],
+          fiscal_email: params[:fiscal_email],
+          suplente: params[:suplente],
+          cpf_suplente: params[:cpf_suplente],
+          setor_suplente: params[:setor_suplente],
+          email_suplente: params[:email_suplente]
+        )
+      end
+
       format.html { redirect_to @contrato, notice: "Contrato atualizado com sucesso." }
       format.json { render :show, status: :ok, location: @contrato }
     else
@@ -80,7 +108,8 @@ end
       format.json { render json: @contrato.errors, status: :unprocessable_entity }
     end
   end
-  end
+end
+
 
 
 
@@ -139,6 +168,11 @@ end
   rescue ActiveRecord::RecordNotFound
     redirect_to contratos_path, alert: "Contrato não encontrado."
   end
+  def fiscal_params_present?
+  params[:fiscal].present? || params[:cpf_fiscal].present? || params[:setor_fiscal].present? || params[:fiscal_email].present? ||
+  params[:suplente].present? || params[:cpf_suplente].present? || params[:setor_suplente].present? || params[:email_suplente].present?
+end
+
 
   def contrato_params
   params.require(:contrato).permit(

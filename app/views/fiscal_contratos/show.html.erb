@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @fiscal_contrato %>
+
+<div>
+  <%= link_to "Edit this fiscal contrato", edit_fiscal_contrato_path(@fiscal_contrato) %> |
+  <%= link_to "Back to fiscal contratos", fiscal_contratos_path %>
+
+  <%= button_to "Destroy this fiscal contrato", @fiscal_contrato, method: :delete %>
+</div>

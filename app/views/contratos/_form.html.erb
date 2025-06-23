@@ -210,6 +210,48 @@
     ) %>
   </div>
 </div>
+<div class="section mb-12">Fiscal do Contrato</div>
+<div class="row">
+  <div class="col-md-6 mb-3">
+    <%= label_tag :fiscal, "Nome do Fiscal", class: "form-label fw-bold" %>
+    <%= text_field_tag :fiscal, nil, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :cpf_fiscal, "CPF do Fiscal", class: "form-label fw-bold" %>
+    <%= text_field_tag :cpf_fiscal, nil, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :setor_fiscal, "Setor do Fiscal", class: "form-label fw-bold" %>
+    <%= text_field_tag :setor_fiscal, nil, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :fiscal_email, "E-mail do Fiscal", class: "form-label fw-bold" %>
+    <%= email_field_tag :fiscal_email, nil, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :suplente, "Nome do Suplente", class: "form-label fw-bold" %>
+    <%= text_field_tag :suplente, nil, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :cpf_suplente, "CPF do Suplente", class: "form-label fw-bold" %>
+    <%= text_field_tag :cpf_suplente, nil, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :setor_suplente, "Setor do Suplente", class: "form-label fw-bold" %>
+    <%= text_field_tag :setor_suplente, nil, class: "form-control" %>
+  </div>
+
+  <div class="col-md-6 mb-3">
+    <%= label_tag :email_suplente, "E-mail do Suplente", class: "form-label fw-bold" %>
+    <%= email_field_tag :email_suplente, nil, class: "form-control" %>
+  </div>
+</div>
 
 
     

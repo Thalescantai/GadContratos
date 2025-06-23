@@ -1,6 +1,7 @@
 class Contrato < ApplicationRecord
     has_many :itens_contrato, dependent: :destroy
     has_many :contato_fornecedors, dependent: :destroy
+    has_many :fiscal_contratos, dependent: :destroy
     enum status: { ativo: 0, encerrado: 1, suspenso: 2, renovado: 3 }
     belongs_to :pregao, optional: true
     belongs_to :fornecedor, optional: true
