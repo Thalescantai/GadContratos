@@ -1,187 +1,292 @@
-<div class="col-12 col-sm-12">
-  <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
-      <h5 class="mb-0">Detalhes do Contrato</h5>
-      <%= link_to contratos_path, class: "btn btn-secondary btn-sm" do %>
-        <i class="fa-solid fa-arrow-left me-1"></i> Voltar
-      <% end %>
+<div class="col-12">
+  <div class="card shadow-sm">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+      <h5 class="card-title mb-0">
+        <i class="fas fa-file-contract text-primary me-2"></i>
+        Detalhes do Contrato
+      </h5>
+      <div>
+        <%= link_to edit_contrato_path(@contrato), class: "btn btn-sm btn-success me-2" do %>
+          <i class="fas fa-edit me-1"></i> Editar
+        <% end %>
+        <%= link_to contratos_path, class: "btn btn-sm btn-outline-secondary" do %>
+          <i class="fas fa-arrow-left me-1"></i> Voltar
+        <% end %>
+      </div>
     </div>
 
     <div class="card-body">
-      <dl class="row">
-        <dt class="col-sm-3">Número de Identificação</dt>
-        <dd class="col-sm-9"><%= @contrato.numero_identificacao %></dd>
+      <!-- Seção Principal -->
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div class="info-group">
+            <h6 class="info-title">Informações Básicas</h6>
+            <dl class="row mb-0">
+              <dt class="col-sm-5">Número de Identificação</dt>
+              <dd class="col-sm-7"><%= @contrato.numero_identificacao %></dd>
 
-        <dt class="col-sm-3">Objeto</dt>
-        <dd class="col-sm-9"><%= @contrato.objeto %></dd>
+              <dt class="col-sm-5">Número SEI</dt>
+              <dd class="col-sm-7"><%= @contrato.numero_sei %></dd>
 
-        <dt class="col-sm-3">Tipo de Contrato</dt>
-        <dd class="col-sm-9"><%= @contrato.tipo_contrato %></dd>
+              <dt class="col-sm-5">Status</dt>
+              <dd class="col-sm-7"><%= badge_status(@contrato.status) %></dd>
 
-        <dt class="col-sm-3">Valor da Contratação</dt>
-        <dd class="col-sm-9"><%= formatar_dinheiro(@contrato.valor_contratacao) %></dd>
+              <dt class="col-sm-5">Unidade Gestora</dt>
+              <dd class="col-sm-7"><%= @contrato.unidade_gestora %></dd>
 
-        <dt class="col-sm-3">Número SEI</dt>
-        <dd class="col-sm-9"><%= @contrato.numero_sei %></dd>
+              <dt class="col-sm-5">Tipo de Contrato</dt>
+              <dd class="col-sm-7"><%= @contrato.tipo_contrato %></dd>
 
-        <dt class="col-sm-3">Unidade Gestora</dt>
-        <dd class="col-sm-9"><%= @contrato.unidade_gestora %></dd>
+              <dt class="col-sm-5">Categoria</dt>
+              <dd class="col-sm-7"><%= @contrato.categoria %></dd>
+            </dl>
+          </div>
+        </div>
 
-        <dt class="col-sm-3">Modalidade Licitação</dt>
-        <dd class="col-sm-9"><%= @contrato.modalidade_licitacao %></dd>
+        <div class="col-md-6">
+          <div class="info-group">
+            <h6 class="info-title">Datas e Valores</h6>
+            <dl class="row mb-0">
+              <dt class="col-sm-5">Valor Total</dt>
+              <dd class="col-sm-7"><%= formatar_dinheiro(@contrato.valor_contratacao) %></dd>
 
-        <dt class="col-sm-3">Interesse Renovar</dt>
-        <dd class="col-sm-9"><%= @contrato.interesse_renovar %></dd>
+              <dt class="col-sm-5">Assinatura</dt>
+              <dd class="col-sm-7"><%= format_date(@contrato.assinatura_contrato) %></dd>
 
-        <dt class="col-sm-3">Categoria</dt>
-        <dd class="col-sm-9"><%= @contrato.categoria %></dd>
+              <dt class="col-sm-5">Data de Início</dt>
+              <dd class="col-sm-7"><%= format_date(@contrato.data_inicio) %></dd>
 
-        <dt class="col-sm-3">Assinatura Contrato</dt>
-        <dd class="col-sm-9"><%= format_date(@contrato.assinatura_contrato) %></dd>
+              <dt class="col-sm-5">Data de Vencimento</dt>
+              <dd class="col-sm-7"><%= format_date(@contrato.data_vencimento) %></dd>
 
-        <dt class="col-sm-3">Duração (meses)</dt>
-        <dd class="col-sm-9"><%= @contrato.duracao_meses %></dd>
+              <dt class="col-sm-5">Duração (meses)</dt>
+              <dd class="col-sm-7"><%= @contrato.duracao_meses %></dd>
 
-        <dt class="col-sm-3">Status</dt>
-        <dd class="col-sm-9"><%= badge_status(@contrato.status) %></dd>
+              <dt class="col-sm-5">Interesse em Renovar</dt>
+              <dd class="col-sm-7"><%= @contrato.interesse_renovar %></dd>
+            </dl>
+          </div>
+        </div>
+      </div>
 
-        <dt class="col-sm-3">Data Início</dt>
-        <dd class="col-sm-9"><%= format_date(@contrato.data_inicio) %></dd>
+      <!-- Objeto -->
+      <div class="info-group mb-4">
+        <h6 class="info-title">Objeto do Contrato</h6>
+        <div class="p-3 bg-light rounded">
+          <%= simple_format(@contrato.objeto) %>
+        </div>
+      </div>
 
-        <dt class="col-sm-3">Data Vencimento</dt>
-        <dd class="col-sm-9"><%= format_date(@contrato.data_vencimento) %></dd>
-        
-        <% if @contrato.pregao.present? %>
-          <hr class="my-4">
-          <dt class="col-sm-12 fw-bold">Informações do Pregão</dt>
-
-          <dt class="col-sm-3">Número do Pregão</dt>
-          <dd class="col-sm-9"><%= @contrato.pregao.numero %></dd>
-
-          <dt class="col-sm-3">Ano</dt>
-          <dd class="col-sm-9"><%= @contrato.pregao.ano %></dd>
-
-          <dt class="col-sm-3">Tipo de Registro de Preço</dt>
-          <dd class="col-sm-9"><%= @contrato.pregao.tipo_registro_preco %></dd>
-
-          <dt class="col-sm-3">Ata de Registro de Preço</dt>
-          <dd class="col-sm-9"><%= @contrato.pregao.ata_registro_preco %></dd>
-        <% end %>
-      </dl>
-      
-      <!-- Seção de Itens do Contrato -->
-      <% if @contrato.itens_contrato.any? %>
-        <hr class="my-4">
-        <h5 class="mb-3">Itens do Contrato</h5>
-        
-        <div class="table-responsive">
-          <table class="table table-striped">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th class="text-end">Quantidade</th>
-                <th class="text-end">Valor Unitário</th>
-                <th class="text-end">Valor Total</th>
-              </tr>
-            </thead>
-            <tbody>
-              <% @contrato.itens_contrato.each do |item| %>
-                <tr>
-                  <td><%= item.item %></td>
-                  <td class="text-end"><%= item.quantidade %></td>
-                  <td class="text-end"><%= formatar_dinheiro(item.valor_unitario) %></td>
-                  <td class="text-end"><%= formatar_dinheiro(item.quantidade * item.valor_unitario) %></td>
-                </tr>
-              <% end %>
-              <tr class="fw-bold">
-                <td colspan="3" class="text-end">Total Geral:</td>
-                <td class="text-end">
-                  <%= formatar_dinheiro(@contrato.itens_contrato.sum { |item| item.quantidade * item.valor_unitario }) %>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+      <!-- Seção de Licitação -->
+      <% if @contrato.pregao.present? %>
+        <div class="info-group mb-4">
+          <h6 class="info-title">
+            <i class="fas fa-gavel text-muted me-2"></i>
+            Informações do Pregão
+          </h6>
+          <div class="row">
+            <div class="col-md-4">
+              <dt>Número</dt>
+              <dd><%= @contrato.pregao.numero %></dd>
+            </div>
+            <div class="col-md-4">
+              <dt>Ano</dt>
+              <dd><%= @contrato.pregao.ano %></dd>
+            </div>
+            <div class="col-md-4">
+              <dt>Registro de Preço</dt>
+              <dd><%= @contrato.pregao.tipo_registro_preco ? 'Sim' : 'Não' %></dd>
+            </div>
+            <% if @contrato.pregao.ata_registro_preco.present? %>
+              <div class="col-md-12 mt-2">
+                <dt>ARP</dt>
+                <dd><%= @contrato.pregao.ata_registro_preco %></dd>
+              </div>
+            <% end %>
+          </div>
         </div>
       <% end %>
+
+      <!-- Itens do Contrato -->
+      <% if @contrato.itens_contrato.any? %>
+        <div class="info-group mb-4">
+          <h6 class="info-title">
+            <i class="fas fa-list-ol text-muted me-2"></i>
+            Itens do Contrato
+          </h6>
+          <div class="table-responsive">
+            <table class="table table-hover table-sm">
+              <thead class="table-light">
+                <tr>
+                  <th width="50%">Descrição</th>
+                  <th class="text-end">Qtd.</th>
+                  <th class="text-end">Unitário</th>
+                  <th class="text-end">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @contrato.itens_contrato.each do |item| %>
+                  <tr>
+                    <td><%= item.item %></td>
+                    <td class="text-end"><%= item.quantidade %></td>
+                    <td class="text-end"><%= formatar_dinheiro(item.valor_unitario) %></td>
+                    <td class="text-end"><%= formatar_dinheiro(item.quantidade * item.valor_unitario) %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+              <tfoot class="table-light">
+                <tr>
+                  <th colspan="3" class="text-end">Total Geral</th>
+                  <th class="text-end">
+                    <%= formatar_dinheiro(@contrato.itens_contrato.sum { |item| item.quantidade * item.valor_unitario }) %>
+                  </th>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Fornecedor -->
       <% if @contrato.fornecedor.present? %>
-        <hr class="my-4">
-          <dt class="col-sm-12 fw-bold">Informações do Fornecedor</dt>
-
-          <dt class="col-sm-3">Nome</dt>
-          <dd class="col-sm-9"><%= @contrato.fornecedor.nome %></dd>
-
-          <dt class="col-sm-3">CNPJ</dt>
-          <dd class="col-sm-9"><%= @contrato.fornecedor.cnpj %></dd>
+        <div class="info-group mb-4">
+          <h6 class="info-title">
+            <i class="fas fa-building text-muted me-2"></i>
+            Fornecedor
+          </h6>
+          <div class="row">
+            <div class="col-md-6">
+              <dt>Razão Social</dt>
+              <dd><%= @contrato.fornecedor.nome %></dd>
+            </div>
+            <div class="col-md-6">
+              <dt>CNPJ</dt>
+              <dd><%= format_cnpj(@contrato.fornecedor.cnpj) %></dd>
+            </div>
+          </div>
+        </div>
       <% end %>
+
+      <!-- Contatos do Fornecedor -->
       <% if @contrato.contato_fornecedors.any? %>
-  <hr class="my-4">
-  <h5 class="mb-3">Contatos do Fornecedor</h5>
-
-  <div class="table-responsive">
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th>Nome</th>
-          <th>Email</th>
-          <th>Telefone</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @contrato.contato_fornecedors.each do |contato| %>
-          <tr>
-            <td><%= contato.nome.presence || '-' %></td>
-            <td><%= contato.email.presence || '-' %></td>
-            <td><%= contato.telefone.presence || '-' %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
-  <% if @contrato.fiscal_contratos.any? %>
-  <hr class="my-4">
-  <h5 class="mb-3">Fiscal do Contrato</h5>
-
-  <% fiscal = @contrato.fiscal_contratos.first %>
-
-  <dl class="row">
-    <dt class="col-sm-3">Fiscal</dt>
-    <dd class="col-sm-9"><%= fiscal.fiscal.presence || '-' %></dd>
-
-    <dt class="col-sm-3">CPF do Fiscal</dt>
-    <dd class="col-sm-9"><%= fiscal.cpf_fiscal.presence || '-' %></dd>
-
-    <dt class="col-sm-3">Setor do Fiscal</dt>
-    <dd class="col-sm-9"><%= fiscal.setor_fiscal.presence || '-' %></dd>
-
-    <dt class="col-sm-3">Email do Fiscal</dt>
-    <dd class="col-sm-9"><%= fiscal.fiscal_email.presence || '-' %></dd>
-
-    <dt class="col-sm-3">Suplente</dt>
-    <dd class="col-sm-9"><%= fiscal.suplente.presence || '-' %></dd>
-
-    <dt class="col-sm-3">CPF do Suplente</dt>
-    <dd class="col-sm-9"><%= fiscal.cpf_suplente.presence || '-' %></dd>
-
-    <dt class="col-sm-3">Setor do Suplente</dt>
-    <dd class="col-sm-9"><%= fiscal.setor_suplente.presence || '-' %></dd>
-
-    <dt class="col-sm-3">Email do Suplente</dt>
-    <dd class="col-sm-9"><%= fiscal.email_suplente.presence || '-' %></dd>
-  </dl>
-<% end %>
-
-<% end %>
-
-
-    </div>
-
-    <div class="card-footer d-flex justify-content-end gap-2">
-      <%= link_to edit_contrato_path(@contrato), class: "btn btn-success" do %>
-        <i class="fa-solid fa-edit me-1"></i> Editar
+        <div class="info-group mb-4">
+          <h6 class="info-title">
+            <i class="fas fa-address-book text-muted me-2"></i>
+            Contatos do Fornecedor
+          </h6>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead class="table-light">
+                <tr>
+                  <th>Nome</th>
+                  <th>E-mail</th>
+                  <th>Telefone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @contrato.contato_fornecedors.each do |contato| %>
+                  <tr>
+                    <td><%= contato.nome.presence || '-' %></td>
+                    <td><%= contato.email.presence || '-' %></td>
+                    <td><%= contato.telefone.presence || '-' %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
       <% end %>
-      <%= link_to contratos_path, class: "btn btn-secondary" do %>
-        <i class="fa-solid fa-list me-1"></i> Voltar à lista
+
+      <!-- Fiscais -->
+      <% if @contrato.fiscal_contratos.any? %>
+        <div class="info-group">
+          <h6 class="info-title">
+            <i class="fas fa-user-shield text-muted me-2"></i>
+            Fiscais do Contrato
+          </h6>
+          <% @contrato.fiscal_contratos.each do |fiscal| %>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <div class="card mb-3">
+                  <div class="card-header bg-light py-2">
+                    <strong>Fiscal Titular</strong>
+                  </div>
+                  <div class="card-body">
+                    <dl class="row mb-0">
+                      <dt class="col-sm-4">Nome</dt>
+                      <dd class="col-sm-8"><%= fiscal.fiscal.presence || '-' %></dd>
+                      
+                      <dt class="col-sm-4">CPF</dt>
+                      <dd class="col-sm-8"><%= fiscal.cpf_fiscal.presence || '-' %></dd>
+                      
+                      <dt class="col-sm-4">Setor</dt>
+                      <dd class="col-sm-8"><%= fiscal.setor_fiscal.presence || '-' %></dd>
+                      
+                      <dt class="col-sm-4">E-mail</dt>
+                      <dd class="col-sm-8"><%= fiscal.fiscal_email.presence || '-' %></dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header bg-light py-2">
+                    <strong>Fiscal Suplente</strong>
+                  </div>
+                  <div class="card-body">
+                    <dl class="row mb-0">
+                      <dt class="col-sm-4">Nome</dt>
+                      <dd class="col-sm-8"><%= fiscal.suplente.presence || '-' %></dd>
+                      
+                      <dt class="col-sm-4">CPF</dt>
+                      <dd class="col-sm-8"><%= fiscal.cpf_suplente.presence || '-' %></dd>
+                      
+                      <dt class="col-sm-4">Setor</dt>
+                      <dd class="col-sm-8"><%= fiscal.setor_suplente.presence || '-' %></dd>
+                      
+                      <dt class="col-sm-4">E-mail</dt>
+                      <dd class="col-sm-8"><%= fiscal.email_suplente.presence || '-' %></dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
       <% end %>
     </div>
   </div>
 </div>
+
+<style>
+  .info-group {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  
+  .info-title {
+    color: #495057;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  dt {
+    font-weight: 500;
+    color: #6c757d;
+  }
+  
+  dd {
+    margin-bottom: 0.75rem;
+  }
+  
+  .card-header {
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+</style>

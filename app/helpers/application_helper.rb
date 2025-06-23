@@ -23,4 +23,10 @@ end
 def periodo_vigencia(contrato)
   "#{format_date(contrato.data_inicio)} a #{format_date(contrato.data_vencimento)}"
 end
+def format_cnpj(cnpj)
+  return '-' if cnpj.blank?
+
+  cnpj.gsub(/\D/, '').sub(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '\1.\2.\3/\4-\5')
+end
+
 end
