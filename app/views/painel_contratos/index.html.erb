@@ -1,0 +1,346 @@
+<% unless params[:action] == 'emb_contratos_index' %>
+<ul class="nav nav-tabs nav-tabs-highlight nav-tabs-filled" id="myTab" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button"
+      role="tab" aria-controls="dashboard" aria-selected="true">Dashboard</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="seismeses-tab" data-bs-toggle="tab" data-bs-target="#seismeses" type="button"
+      role="tab" aria-controls="seismeses" aria-selected="false">Vence em 6 meses<span class="badge badge-black dot">
+        <%= @num_contratos_6_meses %>
+      </span></button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tresmeses-tab" data-bs-toggle="tab" data-bs-target="#tresmeses" type="button"
+      role="tab" aria-controls="tresmeses" aria-selected="false">Vence em 3 meses <span
+        class="badge badge-black dot"><%= @num_contratos_3_meses %></span></button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="vigentes-tab" data-bs-toggle="tab" data-bs-target="#vigentes" type="button" role="tab"
+      aria-controls="vigentes" aria-selected="false">Vigentes <span
+        class="badge badge-black dot"><%= @num_contratos_vigentes %></span></button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="vencidos-tab" data-bs-toggle="tab" data-bs-target="#vencidos" type="button" role="tab"
+      aria-controls="vencidos" aria-selected="false">Vencidos <span
+        class="badge badge-black dot"><%= @num_contratos_vencidos %></span></button>
+  </li>
+</ul>
+<%end%>
+<br>
+<div class="tab-content">
+  <div class="tab-pane show active" id="dashboard" role="tabpanel" aria-labelledby="dashboard-tab">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="card card-body bg-success bg-opacity-10 text-success border">
+          <div class="d-flex align-items-center">
+            <i class="fa-solid fa-file-contract fa-2xl"></i>
+            <div class="flex-fill text-end">
+              <h6 class="mb-0 fw-semibold">Contratos vigentes</h6>
+              <span>Em aberto</span>
+              <h2 class="mb-0 fw-bold"><%= Contrato.where(status: :em_vigor).count %></h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-body bg-danger bg-opacity-10 text-danger border">
+          <div class="d-flex align-items-center">
+            <i class="fa-solid fa-clock fa-2xl"></i>
+            <div class="flex-fill text-end">
+              <h6 class="mb-0 fw-semibold">A vencer</h6>
+              <span>Nos próximos 3 meses</span>
+              <h2 class="mb-0 fw-bold"><%= @contratos_3_meses.count %></h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-body bg-warning bg-opacity-75 text-dark border">
+          <div class="d-flex align-items-center">
+            <i class="fa-solid fa-clock fa-2xl"></i>
+            <div class="flex-fill text-end">
+              <h6 class="mb-0 fw-semibold">A vencer</h6>
+              <span>Nos próximos 6 meses</span>
+              <h2 class="mb-0 fw-bold"><%= @contratos_6_meses.count %></h2>
+            </div>
+          </div>
+       </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card card-body bg-primary bg-opacity-10 text-primary border">
+          <div class="d-flex align-items-center">
+            <i class="fa-solid fa-sack-dollar fa-2xl"></i>
+            <div class="flex-fill text-end">
+              <h6 class="mb-0 fw-semibold">Valor total</h6>
+              <span>Contratos Vigentes</span>
+              <h2 class="mb-0 fw-bold"><%= formatar_dinheiro(@valor_total_contratos) %></h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6">
+        <div class=" card align-items-center">
+          <div class="card-header border-bottom-0 pb-0 text-center">
+            <h5 class="mb-0">Valor por contrato</h5>
+          </div>
+          <div class="card-body"  style="width: 450px;">
+            <%= pie_chart Hash[Contrato.group(:objeto).count.map { |k, v| [k, Contrato.where(objeto: k).sum(:valor_contratacao)] }], prefix: "R$ ", thousands: ".", decimal: "," %>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card align-items-center">
+          <div class="card-header border-bottom-0 pb-0 text-center">
+            <h5 class="mb-0">Tipo de contratação</h5>
+          </div>
+          <div class="card-body"  style="width: 450px;">
+            <%= column_chart Contrato.group(:modalidade_licitacao).count, colors: ["rgb(0, 102, 255)"] %>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+  <div class="col-lg-6">
+    <!-- Ordem de vencimentos de contratos -->
+    <div class="card h-100">
+      <div class="card-body text-center">
+        <h5 class="card-text mt-2">Contratos a vencer nos próximos 3 meses</h5>
+      </div>
+      <div class="card-body" style="overflow-y: auto;">
+        <ul class="list-group" style="background:white;">
+  <% @contratos_3_meses.each do |contrato| %>
+    <% next if contrato.data_vencimento < Date.today %>
+    <li class="list-group-item">
+      <div class="d-flex mb-1">
+        <div class="col-md-10" style="font-weight: bold;">
+          <%= link_to contrato.objeto, contrato_path(contrato), class: 'link_contrato' %>
+        </div>
+        <div>
+          <span class="badge bg-warning text-warning bg-opacity-20">
+            <%= periodo_vigencia(contrato) %> <!-- Já vai mostrar a data_vigencia do aditivo se houver -->
+          </span>
+        </div>
+      </div>
+              <div class="d-flex align-items-center" style="color: #6B7280;">
+  <div><i class="fa-solid fa-business-time"></i>&ensp;</div>
+  <div class="align-items-center">
+    <% if contrato.fiscal_contrato.present? %>
+      <div><%= contrato.fiscal_contrato.fiscal %></div>
+    <% else %>
+      <div>Não consta</div>
+    <% end %>
+  </div>
+</div>
+
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100 align-items-center">
+      <div class="card-header border-bottom-0 pb-0 text-center">
+        <h4 class="mb-0">Contratos por Fornecedor</h4>
+      </div>
+      <div class="card-body" style="width: 800px;">
+        <%= pie_chart @contratos_por_fornecedor, prefix: "", library: { legend: { position: 'right' } } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+  </div>
+</div>
+
+<!-- Conteúdo 6 meses -->
+<div class="tab-content">
+  <div class="tab-pane fade show fade" id="seismeses" role="tabpanel" aria-labelledby="seismeses-tab">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card card-description">
+          <div class="card-body">
+            <h1>Contratos que Vencem em 6 Meses</h1>
+            <hr>
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Identificação</th>
+                  <th>Objeto</th>
+                  <th>Data de início</th>
+                  <th>Data de vencimento</th>
+                  <th>Nº SEI</th>
+                  <th>Status</th>
+                  <th>Valor contratação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @contratos_6_meses.each do |contrato| %>
+                <tr>
+                  <td><%= contrato.numero_identificacao %></td>
+                  <td>
+                    <a href="<%= contrato_path(contrato) %>">
+                      <%= contrato.objeto %>
+                    </a>
+                  </td>
+                  <td><%= format_date(contrato.data_inicio) %></td>
+                  <td><%= periodo_vigencia(contrato) %></td>
+                  <td><%= truncate(contrato.numero_processo_sei, length: 20) %></td>
+                  <td><%= badge_status(contrato.status) %></td>
+                  <td><%= formatar_dinheiro(contrato.valor_contratacao) %></td>
+                </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Conteúdo 3 meses -->
+<div class="tab-content">
+  <div class="tab-pane fade show fade" id="tresmeses" role="tabpanel" aria-labelledby="tresmeses-tab">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card card-description">
+          <div class="card-body">
+            <h5>Contratos que Vencem em 3 Meses</h5>
+            <hr>
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Identificação</th>
+                  <th>Objeto</th>
+                  <th>Data de início</th>
+                  <th>Data de Vencimento</th>
+                  <th>Nº SEI</th>
+                  <th>Status</th>
+                  <th>Valor contratação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @contratos_3_meses.each do |contrato| %>
+                <tr>
+                  <td><%= contrato.numero_identificacao %></td>
+                  <td>
+                    <a href="<%= contrato_path(contrato) %>">
+                      <%= contrato.objeto %>
+                    </a>
+                  </td>
+                  <td><%= format_date(contrato.data_inicio) %></td>
+                  <td><%= periodo_vigencia(contrato) %></td>
+                  <td><%= truncate(contrato.numero_processo_sei, length: 20) %></td>
+                  <td><%= badge_status(contrato.status) %></td>
+                  <td><%= formatar_dinheiro(contrato.valor_contratacao) %></td>
+                </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Conteúdo Vigentes -->
+<div class="tab-content">
+  <div class="tab-pane fade show fade" id="vigentes" role="tabpanel" aria-labelledby="vigentes-tab">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card card-description">
+          <div class="card-body">
+            <h1>Contratos Vigentes</h1>
+            <hr>
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Identificação</th>
+                  <th>Objeto</th>
+                  <th>Data de início</th>
+                  <th>Data de Vencimento</th>
+                  <th>Nº SEI</th>
+                  <th>Status</th>
+                  <th>Valor contratação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @contratos_vigentes.each do |contrato| %>
+                  <tr>
+                    <td><%= contrato.numero_identificacao %></td>
+                    <td>
+                      <a href="<%= contrato_path(contrato) %>">
+                        <%= contrato.objeto %>
+                      </a>
+                    </td>
+                    <td><%= format_date(contrato.data_inicio) %></td>
+                    <td><%= periodo_vigencia(contrato)%></td>
+                    <td><%= truncate(contrato.numero_processo_sei, length: 20) %></td>
+                    <td><%= badge_status(contrato.status) %></td>
+                    <td><%= formatar_dinheiro(contrato.valor_contratacao) %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Conteúdo Vencidos -->
+<div class="tab-content">
+  <div class="tab-pane fade show fade" id="vencidos" role="tabpanel" aria-labelledby="vencidos-tab">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="card card-description">
+          <div class="card-body">
+            <h1>Contratos Vencidos</h1>
+            <hr>
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>identificação</th>
+                  <th>Objeto</th>
+                  <th>Data de início</th>
+                  <th>Data de vencimento</th>
+                  <th>Nº SEI</th>
+                  <th>Status</th>
+                  <th>Valor contratação</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @contratos_vencidos.each do |contrato| %>
+                <tr>
+                  <td><%= contrato.numero_identificacao %></td>
+                  <td>
+                    <a href="<%= contrato_path(contrato) %>">
+                      <%= contrato.objeto %>
+                    </a>
+                  </td>
+
+                  <td><%= format_date(contrato.data_inicio) %></td>
+                  <td><%= periodo_vigencia(contrato) %></td>
+                  <td><%= truncate(contrato.numero_processo_sei, length: 20) %></td>
+                  <td><%= badge_status(contrato.status) %></td>
+                  <td><%= formatar_dinheiro(contrato.valor_contratacao) %></td>
+                </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style type="text/css">
+  .link_contrato {
+    color: #1F2937;
+  }
+</style>

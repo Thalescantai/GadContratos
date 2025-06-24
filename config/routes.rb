@@ -16,20 +16,20 @@ Rails.application.routes.draw do
       get :relatorio
       get :vencendo
     end
-    
+
     member do
       get :duplicar
       patch :alterar_status
     end
   end
 
-  # Defines the root path route ("/")
-  root "contratos#index"
-
+# Defines the root path route ("/")
+# root "contratos#index"
+root "painel_contratos#index"
   # API namespace (if you plan to add an API later)
   namespace :api do
     namespace :v1 do
-      resources :contratos, only: [:index, :show]
+      resources :contratos, only: [ :index, :show ]
     end
   end
 end

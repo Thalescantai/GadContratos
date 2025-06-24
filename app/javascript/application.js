@@ -4,5 +4,6 @@ import "controllers"
 import "jquery"
 import "jquery_ujs"
 import "@nathanvda/cocoon"
+import "chartkick/chart.js"
 
 console.log($) // Log jQuery version to console
