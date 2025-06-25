@@ -1,30 +1,31 @@
 class PainelContratosController < ApplicationController
   def index
-    ano_6_meses = 6.months.from_now.year.to_s
-    mes_6_meses = format("%02d", 6.months.from_now.month)
+    data_atual = Date.current
+    data_3_meses = 3.months.from_now.to_date
+    data_6_meses = 6.months.from_now.to_date
 
-    ano_3_meses = 3.months.from_now.year.to_s
-    mes_3_meses = format("%02d", 3.months.from_now.month)
-
-    @contratos_6_meses = Contrato.where(
-      "strftime('%Y', data_vencimento) = ? AND strftime('%m', data_vencimento) <= ?",
-      ano_6_meses, mes_6_meses
+    # Contratos que vencem entre 6 e 3 meses (exclusivo)
+    @contratos_6_a_3_meses = Contrato.where(
+      "data_vencimento > ? AND data_vencimento <= ?", 
+      data_3_meses, data_6_meses
     )
 
+    # Contratos que vencem em até 3 meses (inclusive)
     @contratos_3_meses = Contrato.where(
-      "strftime('%Y', data_vencimento) = ? AND strftime('%m', data_vencimento) <= ?",
-      ano_3_meses, mes_3_meses
+      "data_vencimento > ? AND data_vencimento <= ?", 
+      data_atual, data_3_meses
     )
 
-    @contratos_vigentes = Contrato.where(status: :em_vigor)
+    # Contratos que já venceram
+    @contratos_vencidos = Contrato.where("data_vencimento <= ?", data_atual)
+    
+    @contratos_vigentes = Contrato.where(status: :ativo)
     @valor_contratos_vigentes = @contratos_vigentes.sum(:valor_contratacao)
 
-    @contratos_vencidos = Contrato.where(status: :encerrado)
-    @contratos_a_vencer = Contrato.where("data_vencimento >= ?", Date.today).order(:data_vencimento)
+    @contratos_a_vencer = Contrato.where("data_vencimento > ?", data_atual).order(:data_vencimento)
     @contratos_encerrados = @contratos_vencidos.order(:data_vencimento)
 
-    @contrato = Contrato.all
-    @num_contratos_6_meses = @contratos_6_meses.count
+    @num_contratos_6_a_3_meses = @contratos_6_a_3_meses.count
     @num_contratos_3_meses = @contratos_3_meses.count
     @num_contratos_vigentes = @contratos_vigentes.count
     @num_contratos_vencidos = @contratos_vencidos.count
@@ -33,7 +34,6 @@ class PainelContratosController < ApplicationController
     @total_contratos_semana = Contrato.where(created_at: 1.week.ago..Time.now).sum(:valor_contratacao)
     @contratos_criados_hoje = Contrato.where("created_at >= ?", Time.zone.today.beginning_of_day).count
 
-    contratos = Contrato.all
     contratos_por_fornecedor_ids = Contrato.group(:fornecedor_id).count
     @contratos_por_fornecedor = {}
 
@@ -42,21 +42,32 @@ class PainelContratosController < ApplicationController
       @contratos_por_fornecedor[fornecedor_nome] = count
     end
 
-    @dados_contratos_semana = contratos.map { |contrato| [ contrato.created_at.to_date, contrato.valor_contratacao ] }
+    @dados_contratos_semana = Contrato.all.map { |contrato| [contrato.created_at.to_date, contrato.valor_contratacao] }
   end
 
   def emb_contratos_index
-    @contratos_6_meses = Contrato.where("data_vencimento <= ?", 6.months.from_now.to_date)
-    @contratos_3_meses = Contrato.where("data_vencimento <= ?", 3.months.from_now.to_date)
+    data_atual = Date.current
+    data_3_meses = 3.months.from_now.to_date
+    data_6_meses = 6.months.from_now.to_date
+
+    @contratos_6_a_3_meses = Contrato.where(
+      "data_vencimento > ? AND data_vencimento <= ?", 
+      data_3_meses, data_6_meses
+    )
+
+    @contratos_3_meses = Contrato.where(
+      "data_vencimento > ? AND data_vencimento <= ?", 
+      data_atual, data_3_meses
+    )
 
     @contratos_vigentes = Contrato.where(status: :em_vigor)
     @valor_contratos_vigentes = @contratos_vigentes.sum(:valor_contratacao)
 
-    @contratos_vencidos = Contrato.where(status: :encerrado)
-    @contratos_a_vencer = Contrato.where("data_vencimento >= ?", Date.today).order(:data_vencimento)
+    @contratos_vencidos = Contrato.where("data_vencimento <= ?", data_atual)
+    @contratos_a_vencer = Contrato.where("data_vencimento > ?", data_atual).order(:data_vencimento)
     @contratos_encerrados = @contratos_vencidos.order(:data_vencimento)
 
-    @num_contratos_6_meses = @contratos_6_meses.count
+    @num_contratos_6_a_3_meses = @contratos_6_a_3_meses.count
     @num_contratos_3_meses = @contratos_3_meses.count
     @num_contratos_vigentes = @contratos_vigentes.count
     @num_contratos_vencidos = @contratos_vencidos.count
@@ -65,8 +76,7 @@ class PainelContratosController < ApplicationController
     @total_contratos_semana = Contrato.where(created_at: 1.week.ago..Time.now).sum(:valor_contratacao)
     @contratos_criados_hoje = Contrato.where("created_at >= ?", Time.zone.today.beginning_of_day).count
 
-    contratos = Contrato.all
-    @dados_contratos_semana = contratos.map { |contrato| [ contrato.created_at.to_date, contrato.valor_contratacao ] }
+    @dados_contratos_semana = Contrato.all.map { |contrato| [contrato.created_at.to_date, contrato.valor_contratacao] }
 
     CorsService.new.allow_all(response)
     render "index", layout: "embed"
