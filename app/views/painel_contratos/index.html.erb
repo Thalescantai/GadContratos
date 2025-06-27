@@ -96,25 +96,44 @@
 <br>
     <div class="row">
       <div class="col-lg-6">
-        <div class=" card align-items-center">
-          <div class="card-header border-bottom-0 pb-0 text-center">
-            <h5 class="mb-0">Valor por contrato</h5>
-          </div>
-          <div class="card-body"  style="width: 450px;">
-            <%= pie_chart Hash[Contrato.group(:objeto).count.map { |k, v| [k, Contrato.where(objeto: k).sum(:valor_contratacao)] }], prefix: "R$ ", thousands: ".", decimal: "," %>
-          </div>
+  <div class="card align-items-center">
+    <div class="card-header border-bottom-0 pb-0 text-center">
+      <h5 class="mb-0">Valor por contrato</h5>
+    </div>
+    <div class="card-body" style="width: 450px;">
+      <div data-controller="charts">
+        <div data-charts-target="teste1">
+          <%= pie_chart(
+            Hash[
+              Contrato.group(:objeto).count.map do |k, v|
+                [k, Contrato.where(objeto: k).sum(:valor_contratacao)]
+              end
+            ],
+            prefix: "R$ ",
+            thousands: ".",
+            decimal: ","
+          ) %>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
       <div class="col-lg-6">
-        <div class="card align-items-center">
-          <div class="card-header border-bottom-0 pb-0 text-center">
-            <h5 class="mb-0">Tipo de contratação</h5>
-          </div>
-          <div class="card-body"  style="width: 450px;">
-            <%= column_chart Contrato.group(:modalidade_licitacao).count, colors: ["rgb(0, 102, 255)"] %>
-          </div>
+  <div class="card align-items-center">
+    <div class="card-header border-bottom-0 pb-0 text-center">
+      <h5 class="mb-0">Tipo de contratação</h5>
+    </div>
+    <div class="card-body" style="width: 450px;">
+      <div data-controller="charts">
+        <div data-charts-target="fornecedorChart">
+          <%= line_chart [["Janeiro", 3], ["Fevereiro", 8], ["Março", 5]] %>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
     </div>
     <div class="row">
   <div class="col-lg-6">
@@ -151,7 +170,11 @@
         <h4 class="mb-0">Contratos por Fornecedor</h4>
       </div>
       <div class="card-body" style="width: 800px;">
+        <div data-controller="charts">
+          <div data-charts-target="fornecedorChart">
         <%= pie_chart @contratos_por_fornecedor, prefix: "", library: { legend: { position: 'right' } } %>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -159,11 +182,11 @@
 
     
   </div>
-</div>
+
 
 <!-- Conteúdo 6 meses -->
-<div class="tab-pane fade" id="seismeses" role="tabpanel" aria-labelledby="seismeses-tab">
-  <div class="tab-pane fade show active" id="seismeses" role="tabpanel" aria-labelledby="seismeses-tab">
+
+  <div class="tab-pane fade " id="seismeses" role="tabpanel" aria-labelledby="seismeses-tab">
     <div class="row">
       <div class="col-12">
         <div class="card shadow-sm border-0">
@@ -210,11 +233,11 @@
       </div>
     </div>
   </div>
-</div>
+
 
 <!-- Conteúdo 3 meses -->
-<div class="tab-pane fade" id="tresmeses" role="tabpanel">
-  <div class="tab-pane fade show active" id="tresmeses" role="tabpanel" aria-labelledby="tresmeses-tab">
+
+  <div class="tab-pane fade  " id="tresmeses" role="tabpanel" aria-labelledby="tresmeses-tab">
     <div class="row">
       <div class="col-12">
         <div class="card shadow-sm border-0">
@@ -261,11 +284,11 @@
       </div>
     </div>
   </div>
-</div>
+
 
 <!-- Conteúdo Vigentes -->
-<div class="tab-pane fade" id="vigentes" role="tabpanel">
-  <div class="tab-pane fade show active" id="vigentes" role="tabpanel" aria-labelledby="vigentes-tab">
+
+  <div class="tab-pane fade " id="vigentes" role="tabpanel" aria-labelledby="vigentes-tab">
     <div class="row">
       <div class="col-12">
         <div class="card shadow-sm border-0">
@@ -312,11 +335,10 @@
       </div>
     </div>
   </div>
-</div>
+
 
 <!-- Conteúdo Vencidos -->
-<div class="tab-pane fade" id="vencidos" role="tabpanel">
-  <div class="tab-pane fade show" id="vencidos" role="tabpanel" aria-labelledby="vencidos-tab">
+  <div class="tab-pane fade" id="vencidos" role="tabpanel" aria-labelledby="vencidos-tab">
     <div class="row">
       <div class="col-sm-12">
         <div class="card card-description">

@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   # PWA routes
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
-
+  get "valor_contrato" => "painel_contratos#valor_contrato", as: :valor_contrato
   # Contratos routes with additional useful routes
   resources :contratos do
     collection do
