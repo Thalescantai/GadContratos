@@ -12,7 +12,7 @@
   </li>
   <li class="nav-item" role="presentation">
     <button class="nav-link" id="tresmeses-tab" data-bs-toggle="tab" data-bs-target="#tresmeses" type="button"
-      role="tab" aria-controls="tresmeses" aria-selected="false">Vence em 3 meses <span
+      role="tab" aria-controls="tresmeses" aria-selected="false">Vence em 3 meses <span 
         class="badge badge-black dot"><%= @num_contratos_3_meses %></span></button>
   </li>
   <li class="nav-item" role="presentation">
@@ -31,19 +31,19 @@
 <div class="tab-content">
    <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
     <div class="row">
-      <div class="col-md-3">
+      <div class="col-md-2">
         <div class="card card-body bg-success bg-opacity-10 text-success border">
           <div class="d-flex align-items-center">
             <i class="fa-solid fa-file-contract fa-2xl"></i>
             <div class="flex-fill text-end">
-              <h6 class="mb-0 fw-semibold">Contratos vigentes</h6>
+              <h6 class="mb-0 fw-semibold">Contratos Ativos</h6>
               <span>Em aberto</span>
-              <h2 class="mb-0 fw-bold"><%= Contrato.where(status: :em_vigor).count %></h2>
+              <h2 class="mb-0 fw-bold"><%= Contrato.where(status: :ativo).count %></h2>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-2">
         <div class="card card-body bg-danger bg-opacity-10 text-danger border">
           <div class="d-flex align-items-center">
             <i class="fa-solid fa-clock fa-2xl"></i>
@@ -55,7 +55,7 @@
           </div>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-2">
         <div class="card card-body bg-warning bg-opacity-75 text-dark border">
           <div class="d-flex align-items-center">
             <i class="fa-solid fa-clock fa-2xl"></i>
@@ -79,8 +79,21 @@
           </div>
         </div>
       </div>
+        <div class="col-md-3">
+    <!-- NOVO card contratos vencidos -->
+    <div class="card card-body bg-secondary bg-opacity-10 text-dark border">
+      <div class="d-flex align-items-center">
+        <i class="fa-solid fa-calendar-xmark fa-2xl"></i>
+        <div class="flex-fill text-end">
+          <h6 class="mb-0 fw-semibold">Vencidos</h6>
+          <span>Já finalizados</span>
+          <h2 class="mb-0 fw-bold"><%= @contratos_vencidos.count %></h2>
+        </div>
+      </div>
     </div>
-
+  </div>
+    </div>
+<br>
     <div class="row">
       <div class="col-lg-6">
         <div class=" card align-items-center">
@@ -149,7 +162,7 @@
 </div>
 
 <!-- Conteúdo 6 meses -->
-<div class="tab-pane fade" id="seismeses" role="tabpanel">
+<div class="tab-pane fade" id="seismeses" role="tabpanel" aria-labelledby="seismeses-tab">
   <div class="tab-pane fade show active" id="seismeses" role="tabpanel" aria-labelledby="seismeses-tab">
     <div class="row">
       <div class="col-12">
@@ -303,7 +316,7 @@
 
 <!-- Conteúdo Vencidos -->
 <div class="tab-pane fade" id="vencidos" role="tabpanel">
-  <div class="tab-pane fade show fade" id="vencidos" role="tabpanel" aria-labelledby="vencidos-tab">
+  <div class="tab-pane fade show" id="vencidos" role="tabpanel" aria-labelledby="vencidos-tab">
     <div class="row">
       <div class="col-sm-12">
         <div class="card card-description">
@@ -334,7 +347,7 @@
 
                   <td><%= format_date(contrato.data_inicio) %></td>
                   <td><%= periodo_vigencia(contrato) %></td>
-                  <td><%= truncate(contrato.numero_processo_sei, length: 20) %></td>
+                  <td><%= truncate(contrato.numero_sei, length: 20) %></td>
                   <td><%= badge_status(contrato.status) %></td>
                   <td><%= formatar_dinheiro(contrato.valor_contratacao) %></td>
                 </tr>
