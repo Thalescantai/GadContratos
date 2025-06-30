@@ -2,8 +2,13 @@
   <div class="card">
     <div class="card-header d-flex align-items-center justify-content-between">
       <h5 class="mb-0">
-        <%= t "controller.#{params[:action]}" %> <%= params[:controller].capitalize %>
+       Contratos Hospital João Paulo II
       </h5>
+      <%= button_tag type: "button", class: "btn btn-secondary ms-2", data: { bs_toggle: "modal", bs_target: "#modalBuscaAvancada" } do %>
+      <i class="fa-solid fa-filter me-1"></i>
+      Filtro avançado
+      <% end %>
+
 
       <%= link_to new_contrato_path, class: 'btn btn-primary ms-auto' do %>
         <i class="fa-solid fa-plus me-1"></i>
@@ -55,6 +60,76 @@
         <%== pagy_info(@pagy) %>
       </div>
       <%== pagy_bootstrap_nav(@pagy) %>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="modalBuscaAvancada" tabindex="-1" aria-labelledby="modalBuscaAvancadaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalBuscaAvancadaLabel">Filtro avançado</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <%= search_form_for @q, url: contratos_path, method: :get, html: { class: "row g-3" } do |f| %>
+          
+          <div class="col-md-6">
+            <%= f.label :numero_identificacao_cont, "Número de Identificação" %>
+            <%= f.text_field :numero_identificacao_cont, class: "form-control" %>
+          </div>
+          
+          <div class="col-md-6">
+            <%= f.label :objeto_cont, "Objeto" %>
+            <%= f.text_field :objeto_cont, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6">
+            <%= f.label :tipo_contrato_cont, "Tipo de Contrato" %>
+            <%= f.text_field :tipo_contrato_cont, class: "form-control" %>
+          </div>
+          
+          <div class="col-md-6">
+            <%= f.label :numero_sei_cont, "Número SEI" %>
+            <%= f.text_field :numero_sei_cont, class: "form-control" %>
+          </div>
+          
+          <div class="col-md-6">
+            <%= f.label :unidade_gestora_cont, "Unidade Gestora" %>
+            <%= f.text_field :unidade_gestora_cont, class: "form-control" %>
+          </div>
+          
+          <div class="col-md-6">
+            <%= f.label :modalidade_licitacao_cont, "Modalidade Licitação" %>
+            <%= f.text_field :modalidade_licitacao_cont, class: "form-control" %>
+          </div>
+          
+          <div class="col-md-6">
+            <%= f.label :interesse_renovar_cont, "Interesse Renovar" %>
+            <%= f.text_field :interesse_renovar_cont, class: "form-control" %>
+          </div>
+          
+          <div class="col-md-6">
+            <%= f.label :categoria_cont, "Categoria" %>
+            <%= f.text_field :categoria_cont, class: "form-control" %>
+          </div>
+
+          <div class="col-md-6">
+            <%= f.label :valor_contratacao_eq, "Valor Contratação" %>
+            <%= f.number_field :valor_contratacao_eq, class: "form-control" %>
+          </div>
+          
+          <div class="col-md-6">
+            <%= f.label :status_eq, "Status" %>
+            <%= f.select :status_eq, Contrato.statuses.keys.map { |s| [s.humanize, s] }, { prompt: "Selecione" }, class: "form-select" %>
+          </div>
+          
+          <div class="col-12 d-flex justify-content-end mt-3">
+            <%= f.submit "Buscar", class: "btn btn-primary me-2" %>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          </div>
+          
+        <% end %>
+      </div>
     </div>
   </div>
 </div>

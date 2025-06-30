@@ -25,6 +25,7 @@ gem "jquery-rails"
 gem "cocoon"
 gem "chartkick"
 gem "groupdate" # necessário para alguns gráficos com datas
+gem "ransack"
 
 
 
