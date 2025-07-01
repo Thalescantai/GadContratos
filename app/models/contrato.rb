@@ -1,4 +1,5 @@
 class Contrato < ApplicationRecord
+    has_many :extratos, dependent: :destroy
     has_many :itens_contrato, dependent: :destroy
     has_many :contato_fornecedors, dependent: :destroy
     has_many :fiscal_contratos, dependent: :destroy

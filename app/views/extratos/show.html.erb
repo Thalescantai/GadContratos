@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @extrato %>
+
+<div>
+  <%= link_to "Edit this extrato", edit_extrato_path(@extrato) %> |
+  <%= link_to "Back to extratos", extratos_path %>
+
+  <%= button_to "Destroy this extrato", @extrato, method: :delete %>
+</div>

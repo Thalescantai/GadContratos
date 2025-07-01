@@ -39,6 +39,9 @@
               <td><%= formatar_dinheiro(contrato.valor_contratacao) %></td>
               <td><%= badge_status(contrato.status) %></td>
               <td class="text-center" nowrap>
+                <%= link_to contrato_extratos_path(contrato), class: 'btn btn-sm btn-warning me-1' do %>
+                  <i class="fa-solid fa-file-invoice-dollar"></i>
+                <% end %>
                 <%= link_to contrato, class: 'btn btn-sm btn-primary me-1' do %>
                   <i class="fa-solid fa-eye"></i>
                 <% end %>

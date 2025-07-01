@@ -1,0 +1,120 @@
+<div class="container mt-4">
+
+  <!-- CONTRATO HEADER -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Extratos do Contrato: <%= @contrato.numero_identificacao %></h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 mb-2">
+          <strong>Objeto:</strong> <%= @contrato.objeto %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Tipo de Contrato:</strong> <%= @contrato.tipo_contrato %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Número SEI:</strong> <%= @contrato.numero_sei %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Unidade Gestora:</strong> <%= @contrato.unidade_gestora %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Modalidade Licitação:</strong> <%= @contrato.modalidade_licitacao %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Interesse Renovar:</strong> <%= @contrato.interesse_renovar %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Categoria:</strong> <%= @contrato.categoria %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Data Assinatura:</strong> <%= format_date(@contrato.assinatura_contrato) %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Data Início:</strong> <%= format_date(@contrato.data_inicio) %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Data Vencimento:</strong> <%= format_date(@contrato.data_vencimento) %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Duração:</strong> <%= @contrato.duracao_meses %> meses
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Status:</strong> <%= badge_status(@contrato.status) %>
+        </div>
+        <div class="col-md-6 mb-2">
+          <strong>Valor Contratação:</strong> <%= formatar_dinheiro(@contrato.valor_contratacao) %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRATOS LIST -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">Histórico de Extratos</h5>
+
+  <div class="dropdown">
+    <button class="btn btn-success dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="fa-solid fa-plus me-1"></i> Lançar Extrato
+    </button>
+    <div class="dropdown-menu p-3" style="width: 300px;">
+    <%= form_with model: [@contrato, @extrato], local: true do |f| %>
+  <div class="mb-3">
+    <%= f.label :tipo, "Tipo" %>
+    <%= f.select :tipo, Extrato.tipos.keys.map { |k| [k.humanize, k] }, {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :valor %>
+    <%= f.number_field :valor, step: 0.01, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :descricao %>
+    <%= f.text_field :descricao, class: "form-control" %>
+  </div>
+
+  <%= f.submit "Lançar Extrato", class: "btn btn-primary" %>
+<% end %>
+
+    </div>
+  </div>
+</div>
+
+  <% if @extratos.any? %>
+    <div class="row">
+      <% @extratos.each do |extrato| %>
+        <div class="col-md-4 mb-3">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title">
+                <%= extrato.adicionar? ? 'Adição de Saldo' : 'Retirada de Saldo' %>
+              </h6>
+              <p class="mb-1">
+                <strong>Valor:</strong> <%= formatar_dinheiro(extrato.valor) %>
+              </p>
+              <p class="mb-1">
+                <strong>Data:</strong> <%= extrato.created_at.strftime("%d/%m/%Y %H:%M") %>
+              </p>
+              <% if extrato.descricao.present? %>
+                <p class="mb-0"><strong>Descrição:</strong> <%= extrato.descricao %></p>
+              <% end %>
+            </div>
+            <div class="card-footer text-end">
+              <%= link_to edit_contrato_extrato_path(@contrato, extrato), class: "btn btn-sm btn-primary me-1" do %>
+                <i class="fa-solid fa-edit"></i>
+              <% end %>
+              <%= link_to contrato_extrato_path(@contrato, extrato), method: :delete, data: { confirm: "Confirma excluir este extrato?" }, class: "btn btn-sm btn-danger" do %>
+                <i class="fa-solid fa-trash"></i>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="alert alert-info">Nenhum extrato registrado para este contrato.</div>
+  <% end %>
+
+</div>
