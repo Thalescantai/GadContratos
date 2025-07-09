@@ -92,6 +92,9 @@
                 <%= extrato.adicionar? ? 'Adição de Saldo' : 'Retirada de Saldo' %>
               </h6>
               <p class="mb-1">
+                <strong>Valor do contrato antes:</strong> <%= formatar_dinheiro(extrato.valor_contratacao_anterior) %>
+              </p>
+              <p class="mb-1">
                 <strong>Valor:</strong> <%= formatar_dinheiro(extrato.valor) %>
               </p>
               <p class="mb-1">
