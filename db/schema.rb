@@ -96,23 +96,10 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_09_155806) do
     t.datetime "updated_at", null: false
   end
 
-  create_table "valor_contrato_historicos", force: :cascade do |t|
-    t.integer "contrato_id", null: false
-    t.decimal "valor_anterior"
-    t.decimal "valor_alteracao"
-    t.string "operacao"
-    t.text "observacao"
-    t.string "usuario"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["contrato_id"], name: "index_valor_contrato_historicos_on_contrato_id"
-  end
-
   add_foreign_key "contato_fornecedors", "contratos"
   add_foreign_key "contratos", "fornecedors"
   add_foreign_key "contratos", "pregaos"
   add_foreign_key "extratos", "contratos"
   add_foreign_key "fiscal_contratos", "contratos"
   add_foreign_key "itens_contratos", "contratos"
-  add_foreign_key "valor_contrato_historicos", "contratos"
 end
