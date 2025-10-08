@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_07_09_155806) do
+ActiveRecord::Schema[7.2].define(version: 2025_10_08_190929) do
   create_table "contato_fornecedors", force: :cascade do |t|
     t.string "nome"
     t.string "email"
@@ -94,6 +94,20 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_09_155806) do
     t.string "ata_registro_preco"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "contrato_id"
+    t.index ["contrato_id"], name: "index_pregaos_on_contrato_id"
+  end
+
+  create_table "valor_contrato_historicos", force: :cascade do |t|
+    t.integer "contrato_id", null: false
+    t.decimal "valor_anterior"
+    t.decimal "valor_alteracao"
+    t.string "operacao"
+    t.text "observacao"
+    t.string "usuario"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contrato_id"], name: "index_valor_contrato_historicos_on_contrato_id"
   end
 
   add_foreign_key "contato_fornecedors", "contratos"
@@ -102,4 +116,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_09_155806) do
   add_foreign_key "extratos", "contratos"
   add_foreign_key "fiscal_contratos", "contratos"
   add_foreign_key "itens_contratos", "contratos"
+  add_foreign_key "pregaos", "contratos"
+  add_foreign_key "valor_contrato_historicos", "contratos"
 end
